@@ -1,0 +1,376 @@
+    
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+ <app-header></app-header>
+
+  <main class="flex-1">
+
+    <!-- 1. EN-TÊTE BIBLIOTHÈQUE NUMÉRIQUE -->
+    <section class="bg-bleu-profond text-blanc py-14 border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col gap-5">
+        <nav aria-label="Fil d&#39;Ariane">
+          <ol class="flex items-center gap-2 text-blanc/80 font-body text-body-sm">
+            <li><a href="../accueil-desktop/AccueilDesktop.html" class="hover:text-blanc hover:underline">Accueil</a></li>
+            <li aria-hidden="true"><span class="material-symbols-outlined text-[16px]">chevron_right</span></li>
+            <li aria-current="page" class="text-jaune-apres font-label text-label-sm">Publications &amp; Bibliothèque numérique</li>
+          </ol>
+        </nav>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <div class="lg:col-span-8 flex flex-col gap-3">
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-blanc text-balance">S&#39;informer, apprendre et comprendre notre territoire.</h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-blanc/90 max-w-2xl text-pretty">Retrouvez nos rapports, études, analyses, guides et ressources documentaires.</p>
+          </div>
+          <div class="lg:col-span-4 flex lg:justify-end">
+            <div class="bg-blanc/10 border border-blanc/20 rounded-md px-5 py-4 flex items-center gap-4">
+              <span class="material-symbols-outlined text-[28px] text-jaune-apres" aria-hidden="true">menu_book</span>
+              <div>
+                <p class="font-title text-title-md text-blanc tabular-nums">8 documents de référence</p>
+                <p class="font-body text-body-sm text-blanc/80">Archives ouvertes · Format PDF</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BARRE DE RECHERCHE, FILTRES ET TRI -->
+    <section id="bibliotheque" class="bg-blanc border-b border-light-outline-variant py-6">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <div class="md:col-span-4 relative">
+            <span class="material-symbols-outlined text-[20px] text-light-outline absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input type="search" id="pub-search" oninput="filterPubs()" placeholder="Rechercher un titre, mot-clé…" aria-label="Rechercher une publication" class="w-full pl-10 pr-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none focus-visible:ring-2 focus-visible:ring-bleu-profond">
+          </div>
+          <div class="md:col-span-2">
+            <select id="pub-year" onchange="filterPubs()" aria-label="Filtrer par année" class="w-full px-3.5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none focus-visible:ring-2 focus-visible:ring-bleu-profond">
+              <option value="all">Toutes les années</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <select id="pub-author" onchange="filterPubs()" aria-label="Filtrer par auteur" class="w-full px-3.5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none focus-visible:ring-2 focus-visible:ring-bleu-profond">
+              <option value="all">Tous les auteurs</option>
+              <option value="Bureau Exécutif APRES">Bureau Exécutif APRES</option>
+              <option value="Observatoire Citoyen">Observatoire Citoyen</option>
+              <option value="Xaran Lab">Xaran Lab</option>
+              <option value="Commission Environnement">Commission Environnement</option>
+              <option value="Commission Santé &amp; Social">Commission Santé &amp; Social</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <select id="pub-sort" onchange="sortPubs()" aria-label="Trier les publications" class="w-full px-3.5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none focus-visible:ring-2 focus-visible:ring-bleu-profond">
+              <option value="date-desc">Tri : Plus récents</option>
+              <option value="relevance">Tri : Pertinence</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 8 CATÉGORIES -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrer par catégorie">
+          <button type="button" onclick="setCat(&#39;all&#39;, this)" class="pub-chip px-3.5 py-1.5 rounded-full bg-bleu-profond text-blanc font-label text-label-md">Toutes</button>
+          <button type="button" onclick="setCat(&#39;rapports&#39;, this)" class="pub-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Rapports d&#39;activités</button>
+          <button type="button" onclick="setCat(&#39;scientifiques&#39;, this)" class="pub-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Études scientifiques</button>
+          <button type="button" onclick="setCat(&#39;territoriales&#39;, this)" class="pub-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Études territoriales</button>
+          <button type="button" onclick="setCat(&#39;recherche&#39;, this)" class="pub-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Notes de recherche</button>
+          <button type="button" onclick="setCat(&#39;enquetes&#39;, this)" class="pub-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Enquêtes</button>
+          <button type="button" onclick="setCat(&#39;guides&#39;, this)" class="pub-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Guides pratiques</button>
+          <button type="button" onclick="setCat(&#39;infographies&#39;, this)" class="pub-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Infographies</button>
+          <button type="button" onclick="setCat(&#39;institutionnels&#39;, this)" class="pub-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Documents institutionnels</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GRILLE DES CARTES DOCUMENTAIRES -->
+    <section class="py-12 bg-light-surface">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex items-center justify-between mb-6">
+          <p id="pub-count" class="font-label text-label-md text-light-outline tabular-nums">8 publications disponibles</p>
+        </div>
+
+        <div id="pub-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+
+          <!-- 1. Rapport d'activités -->
+          <article data-cat="rapports" data-year="2026" data-author="Bureau Exécutif APRES" data-date="202611" data-rel="98" class="pub-card bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <div class="relative h-52 bg-bleu-profond overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTAReHKpnkSFQLl0Kd-DRH4ez6LebcwfRRWcVWi3epkp1WyktHUlCpajBUzylIzS9UyOCPJMtHOfXsbMVAoEY3JHx4Uh8nrkXI_obPSocATtURsw9wZWkweyo8uNRrlj0xNFqtyJxLOXejaNTwYSij0ysErVkihV3Knx7FO66Wg75SXqA5oWhgqT4toFpkuwmhhcTw2y3xfTyrKoajX7YGWtAHcpyP9AHCPj6jlpqYbfrW2dM_UPGf2FKPpDnSXnO_" alt="Couverture Rapport annuel d&#39;impact 2026" class="w-full h-full object-cover opacity-75" data-stitch-original-src="02fa1f0e8f73da85===../../images/presentation_community.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-bleu-profond/95 via-bleu-profond/40 to-transparent"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-bleu-profond text-jaune-apres font-label text-label-sm">PDF · 4,2 Mo</span>
+                <div class="absolute bottom-3 left-3 right-3">
+                  <p class="font-label text-label-sm text-blanc/85">APRES DIGITAL · 2026</p>
+                </div>
+              </div>
+              <div class="p-5 flex flex-col gap-2">
+                <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">Rapports d&#39;activités</span>
+                <h2 class="font-title text-title-md text-bleu-profond">Rapport annuel d&#39;impact 2026</h2>
+                <p class="font-body text-body-sm text-light-outline">Bureau Exécutif APRES · Nov. 2026</p>
+                <p class="font-body text-body-sm text-light-on-surface text-pretty">Bilan consolidé des actions citoyennes, éducatives et environnementales menées à Sébikotane.</p>
+              </div>
+            </div>
+            <div class="p-5 pt-0 flex items-center gap-2">
+              <a href="../publication-detail-desktop/PublicationDetailDesktop.html" class="flex-1 inline-flex items-center justify-center px-3 py-2 rounded bg-bleu-profond text-blanc font-label text-label-md">Consulter</a>
+              <button type="button" onclick="downloadToast(&#39;Rapport annuel d\&#39;impact 2026&#39;)" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded border border-bleu-profond text-bleu-profond font-label text-label-md" aria-label="Télécharger le PDF">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span>PDF</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 2. Étude territoriale -->
+          <article data-cat="territoriales" data-year="2026" data-author="Observatoire Citoyen" data-date="202610" data-rel="95" class="pub-card bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <div class="relative h-52 bg-bleu-profond overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHjnR1Ns6FDYW9vumUZZ4QGmIb_Fr4Wb1yuWrGgeVaGPRCeXiqSUUj6GqfSHR2oL6j6AzwtyreEnK2fIwsE4-VRV7MDRIOu8RtlxeS1wW5QtQxFXqU9L_x06eJ9jnWzasaX-o4yyCbl-7A456Gv92CMYUFPtBRENYcyeaM8_njcj9e7hxEWSV86sch7JKqhNYujTrEfMwG0P1BWRMvOL0iMOG-1XdRfvLA1kjua-IIZSr4GjhyNQgDqO2z" alt="Couverture Diagnostic territorial de Sébikotane" class="w-full h-full object-cover opacity-75" data-stitch-original-src="2b5f4de2f929ec66===../../images/sebikotane_infra.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-bleu-profond/95 via-bleu-profond/40 to-transparent"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-bleu-profond text-jaune-apres font-label text-label-sm">PDF · 6,8 Mo</span>
+                <div class="absolute bottom-3 left-3 right-3">
+                  <p class="font-label text-label-sm text-blanc/85">Observatoire · 2026</p>
+                </div>
+              </div>
+              <div class="p-5 flex flex-col gap-2">
+                <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">Études territoriales</span>
+                <h2 class="font-title text-title-md text-bleu-profond">Diagnostic urbain et mobilités</h2>
+                <p class="font-body text-body-sm text-light-outline">Observatoire Citoyen · Oct. 2026</p>
+                <p class="font-body text-body-sm text-light-on-surface text-pretty">Analyse des dynamiques d&#39;urbanisation, des axes de transport et des équipements publics locaux.</p>
+              </div>
+            </div>
+            <div class="p-5 pt-0 flex items-center gap-2">
+              <a href="../publication-detail-desktop/PublicationDetailDesktop.html" class="flex-1 inline-flex items-center justify-center px-3 py-2 rounded bg-bleu-profond text-blanc font-label text-label-md">Consulter</a>
+              <button type="button" onclick="downloadToast(&#39;Diagnostic urbain et mobilités&#39;)" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded border border-bleu-profond text-bleu-profond font-label text-label-md" aria-label="Télécharger le PDF">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span>PDF</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 3. Étude scientifique -->
+          <article data-cat="scientifiques" data-year="2026" data-author="Commission Environnement" data-date="202609" data-rel="92" class="pub-card bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <div class="relative h-52 bg-bleu-profond overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDKyPMBjI3eXtqW4SA3nlpCeFxQws-v-Vb_Xx5HHRKQ2Q9OeezBd6U_iIs4i5nbcSpc_Zaoawb0Wy3wh_hlVBVPX90ZiF0RvWSV3CAdDTQ0FOIsI5gUztLRNgZh6GWNeN4k7VECgUfJlgILZI5yS_86A0Ju-KQMkImbL3ABoSjPQ3eBkxgeLa3vZkL34WCeCvfsIqIZAE0K4UTtEQBZ4cjnNgaq2_Tf_3_bbO92IS6GsyJZUZrFLShGGQWs" alt="Couverture Biodiversité de la forêt classée" class="w-full h-full object-cover opacity-75" data-stitch-original-src="070c0d62b1f29969===../../images/sebikotane_foret.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-bleu-profond/95 via-bleu-profond/40 to-transparent"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-bleu-profond text-jaune-apres font-label text-label-sm">PDF · 5,1 Mo</span>
+                <div class="absolute bottom-3 left-3 right-3">
+                  <p class="font-label text-label-sm text-blanc/85">Environnement · 2026</p>
+                </div>
+              </div>
+              <div class="p-5 flex flex-col gap-2">
+                <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">Études scientifiques</span>
+                <h2 class="font-title text-title-md text-bleu-profond">Biodiversité de la forêt classée</h2>
+                <p class="font-body text-body-sm text-light-outline">Commission Environnement · Sept. 2026</p>
+                <p class="font-body text-body-sm text-light-on-surface text-pretty">Inventaire botanique et recommandations écologiques pour la préservation du couvert forestier.</p>
+              </div>
+            </div>
+            <div class="p-5 pt-0 flex items-center gap-2">
+              <a href="../publication-detail-desktop/PublicationDetailDesktop.html" class="flex-1 inline-flex items-center justify-center px-3 py-2 rounded bg-bleu-profond text-blanc font-label text-label-md">Consulter</a>
+              <button type="button" onclick="downloadToast(&#39;Biodiversité de la forêt classée&#39;)" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded border border-bleu-profond text-bleu-profond font-label text-label-md" aria-label="Télécharger le PDF">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span>PDF</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 4. Notes de recherche -->
+          <article data-cat="recherche" data-year="2026" data-author="Xaran Lab" data-date="202607" data-rel="90" class="pub-card bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <div class="relative h-52 bg-bleu-profond overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAV0s-8bgttO4l_-HsctFQnb4PsI6y1eM-MOP0DTIB6L1-7YiMbTeQxg7SSyfyD8Z5oq4pUU1Wz_78vn6kyVkiu7QiUojQw3u8MMn8mtwwZR8U-EodaqTo6CPvs1saAS-co8J08GkGo9T4OPOVIA0x1356riz436nKJcGkEvBIxcPhWi_wAlXlyUfw0K2RfLY5Xw7_b4Af9nZ5cKRspBZ_kYp7i4JzA_Fu91DY9bPyGLhgEEsiDI3vitEiF589MIU8" alt="Couverture Note IA et éducation locale" class="w-full h-full object-cover opacity-75" data-stitch-original-src="50e4b5af41d5a805===../../images/realisation_numerique.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-bleu-profond/95 via-bleu-profond/40 to-transparent"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-bleu-profond text-jaune-apres font-label text-label-sm">PDF · 2,4 Mo</span>
+                <div class="absolute bottom-3 left-3 right-3">
+                  <p class="font-label text-label-sm text-blanc/85">Xaran Lab · 2026</p>
+                </div>
+              </div>
+              <div class="p-5 flex flex-col gap-2">
+                <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">Notes de recherche</span>
+                <h2 class="font-title text-title-md text-bleu-profond">Inclusion numérique des jeunes</h2>
+                <p class="font-body text-body-sm text-light-outline">Xaran Lab · Juil. 2026</p>
+                <p class="font-body text-body-sm text-light-on-surface text-pretty">Retour d&#39;expérience des ateliers robotique et bureautique auprès des lycéens de la commune.</p>
+              </div>
+            </div>
+            <div class="p-5 pt-0 flex items-center gap-2">
+              <a href="../publication-detail-desktop/PublicationDetailDesktop.html" class="flex-1 inline-flex items-center justify-center px-3 py-2 rounded bg-bleu-profond text-blanc font-label text-label-md">Consulter</a>
+              <button type="button" onclick="downloadToast(&#39;Inclusion numérique des jeunes&#39;)" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded border border-bleu-profond text-bleu-profond font-label text-label-md" aria-label="Télécharger le PDF">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span>PDF</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 5. Enquêtes -->
+          <article data-cat="enquetes" data-year="2025" data-author="Commission Santé &amp; Social" data-date="202512" data-rel="88" class="pub-card bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <div class="relative h-52 bg-bleu-profond overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC6YR3mGZNrfzxiKMqdN6oZEwQ0W05KylYHjhucET8JgqhUd9Qt0r4T1DG3tLRAn0Mx3MRhRFn18RYkpr2ca1vLx3x3kCSD8cl8cQHvsk6bJwkWDWtHnEG_xcay6MFbkH7MvPszcynVQUv5t9df0xhwtMAVnLyf2cO11l6fFnHKJoWHfUHu7-m3BTtB1zpCSnr_U0--nL8RvhrMaMh5Ol_Oi71n6Pe-jW6zTo860c_vIcf6KX-ZIch9HLH2LA" alt="Couverture Enquête accès aux soins" class="w-full h-full object-cover opacity-75" data-stitch-original-src="bbb9154442a77cab===../../images/realisation_sante.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-bleu-profond/95 via-bleu-profond/40 to-transparent"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-bleu-profond text-jaune-apres font-label text-label-sm">PDF · 3,1 Mo</span>
+                <div class="absolute bottom-3 left-3 right-3">
+                  <p class="font-label text-label-sm text-blanc/85">Santé &amp; Social · 2025</p>
+                </div>
+              </div>
+              <div class="p-5 flex flex-col gap-2">
+                <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">Enquêtes</span>
+                <h2 class="font-title text-title-md text-bleu-profond">Enquête besoins en santé familiale</h2>
+                <p class="font-body text-body-sm text-light-outline">Commission Santé &amp; Social · Déc. 2025</p>
+                <p class="font-body text-body-sm text-light-on-surface text-pretty">Données de terrain recueillies auprès de 420 ménages sur la prévention et l&#39;accès aux soins.</p>
+              </div>
+            </div>
+            <div class="p-5 pt-0 flex items-center gap-2">
+              <a href="../publication-detail-desktop/PublicationDetailDesktop.html" class="flex-1 inline-flex items-center justify-center px-3 py-2 rounded bg-bleu-profond text-blanc font-label text-label-md">Consulter</a>
+              <button type="button" onclick="downloadToast(&#39;Enquête besoins en santé familiale&#39;)" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded border border-bleu-profond text-bleu-profond font-label text-label-md" aria-label="Télécharger le PDF">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span>PDF</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 6. Guides pratiques -->
+          <article data-cat="guides" data-year="2025" data-author="Bureau Exécutif APRES" data-date="202509" data-rel="85" class="pub-card bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <div class="relative h-52 bg-bleu-profond overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCA2Enk1MDkGGNYJjklgNsz24inNVPylOmB9Pu0EjX5aSK4YCBtL6hfivKoF_79AQ_DDGFwSKDmtF1CvTAD3UMGunX1fHD38anh6Q38LVIdzQjPyysNFjjCYOummD6rfFJH-K3JF7QQiLo-FjCkYqqraZ7xCG97X-D0OjWZxe7Ecn4yUBfpGxjQ2vlxlC3LMAfjYyirniCAQ729vRuMGo1YfMJLtkizTXTOT4-bXbJRGahCJslqOVkQqw" alt="Couverture Guide transformation céréales" class="w-full h-full object-cover opacity-75" data-stitch-original-src="a527f7415f43041b===../../images/domaine_femmes.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-bleu-profond/95 via-bleu-profond/40 to-transparent"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-bleu-profond text-jaune-apres font-label text-label-sm">PDF · 1,9 Mo</span>
+                <div class="absolute bottom-3 left-3 right-3">
+                  <p class="font-label text-label-sm text-blanc/85">Guide pratique · 2025</p>
+                </div>
+              </div>
+              <div class="p-5 flex flex-col gap-2">
+                <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">Guides pratiques</span>
+                <h2 class="font-title text-title-md text-bleu-profond">Guide transformation des céréales</h2>
+                <p class="font-body text-body-sm text-light-outline">Bureau Exécutif APRES · Sept. 2025</p>
+                <p class="font-body text-body-sm text-light-on-surface text-pretty">Manuel d&#39;hygiène, de conditionnement et de gestion coopérative pour les groupements féminins.</p>
+              </div>
+            </div>
+            <div class="p-5 pt-0 flex items-center gap-2">
+              <a href="../publication-detail-desktop/PublicationDetailDesktop.html" class="flex-1 inline-flex items-center justify-center px-3 py-2 rounded bg-bleu-profond text-blanc font-label text-label-md">Consulter</a>
+              <button type="button" onclick="downloadToast(&#39;Guide transformation des céréales&#39;)" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded border border-bleu-profond text-bleu-profond font-label text-label-md" aria-label="Télécharger le PDF">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span>PDF</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 7. Infographies -->
+          <article data-cat="infographies" data-year="2025" data-author="Observatoire Citoyen" data-date="202506" data-rel="82" class="pub-card bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <div class="relative h-52 bg-bleu-profond overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHptpoRWcNdvv7ftyoM453G8bexvNniorl5k3W8rLGmKj6CC_VSGy6xgecUypyPqfSYmbNObtYl_5gBwjJrnEBYDG9DZyDQHXWKMVuTCEGpG5uRBMhwFz13m1thN3EY56qWUQJ0_DeCQkSC4dauHp6M77qH6vNG-JcsDSeZQp80oy0qld5JC2Dn8ebqBex1ITe44MmMESj0iOB6ymBs_GLdJLT7g2-OxgL98S-KAZwvgFdsCsOjknqscqOVhIHAlGWzw" alt="Couverture Infographie Reboisement" class="w-full h-full object-cover opacity-75" data-stitch-original-src="557d80adfcf12db5===../../images/realisation_reboisement.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-bleu-profond/95 via-bleu-profond/40 to-transparent"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-bleu-profond text-jaune-apres font-label text-label-sm">PDF · 1,4 Mo</span>
+                <div class="absolute bottom-3 left-3 right-3">
+                  <p class="font-label text-label-sm text-blanc/85">Infographie · 2025</p>
+                </div>
+              </div>
+              <div class="p-5 flex flex-col gap-2">
+                <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">Infographies</span>
+                <h2 class="font-title text-title-md text-bleu-profond">Sébikotane Verte en chiffres</h2>
+                <p class="font-body text-body-sm text-light-outline">Observatoire Citoyen · Juin 2025</p>
+                <p class="font-body text-body-sm text-light-on-surface text-pretty">Synthèse visuelle des campagnes de reboisement, taux de survie des plants et quartiers couverts.</p>
+              </div>
+            </div>
+            <div class="p-5 pt-0 flex items-center gap-2">
+              <a href="../publication-detail-desktop/PublicationDetailDesktop.html" class="flex-1 inline-flex items-center justify-center px-3 py-2 rounded bg-bleu-profond text-blanc font-label text-label-md">Consulter</a>
+              <button type="button" onclick="downloadToast(&#39;Sébikotane Verte en chiffres&#39;)" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded border border-bleu-profond text-bleu-profond font-label text-label-md" aria-label="Télécharger le PDF">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span>PDF</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 8. Documents institutionnels -->
+          <article data-cat="institutionnels" data-year="2024" data-author="Bureau Exécutif APRES" data-date="202412" data-rel="80" class="pub-card bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <div class="relative h-52 bg-bleu-profond overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTKw86Ep7QGIBoHkDAQsoSMGn0TTTwQNyl9Og6cW-1AUPDoOA3gACaU-3Kd0MEZaqIJc9I6DRC-ApsjZ2Fw2w-m52MKVXhOb7YkgUwpP-9J5yJub2xSB-ldtcYZO5cV3y6Ohu0Sm8LXlo3CPgYyxM7Xv3PgTybuqVtmn4w0zmx7xaR-HLWNoR8PS1DtlCfk_4QsSIiNppUUiSsrj8iBSUI2jgdJd54Q5nYXTCfyMsDQlt-1f1oZ14-XnVxjemmAg" alt="Couverture Statuts et Charte éthique APRES" class="w-full h-full object-cover opacity-75" data-stitch-original-src="c1b0eb3fe96eac5d===../../images/sebikotane_patrimoine.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-bleu-profond/95 via-bleu-profond/40 to-transparent"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-bleu-profond text-jaune-apres font-label text-label-sm">PDF · 1,2 Mo</span>
+                <div class="absolute bottom-3 left-3 right-3">
+                  <p class="font-label text-label-sm text-blanc/85">Textes officiels · 2024</p>
+                </div>
+              </div>
+              <div class="p-5 flex flex-col gap-2">
+                <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">Documents institutionnels</span>
+                <h2 class="font-title text-title-md text-bleu-profond">Statuts et Charte éthique APRES</h2>
+                <p class="font-body text-body-sm text-light-outline">Bureau Exécutif APRES · Déc. 2024</p>
+                <p class="font-body text-body-sm text-light-on-surface text-pretty">Textes fondateurs, règlement intérieur et principes de gouvernance transparente de l&#39;association.</p>
+              </div>
+            </div>
+            <div class="p-5 pt-0 flex items-center gap-2">
+              <a href="../publication-detail-desktop/PublicationDetailDesktop.html" class="flex-1 inline-flex items-center justify-center px-3 py-2 rounded bg-bleu-profond text-blanc font-label text-label-md">Consulter</a>
+              <button type="button" onclick="downloadToast(&#39;Statuts et Charte éthique APRES&#39;)" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded border border-bleu-profond text-bleu-profond font-label text-label-md" aria-label="Télécharger le PDF">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span>PDF</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+ <app-footer></app-footer>
+
+  <!-- TOAST TÉLÉCHARGEMENT -->
+  <div id="pub-toast" class="hidden fixed bottom-24 right-6 z-50 bg-bleu-profond text-blanc px-5 py-3.5 rounded-md shadow-lg border border-blanc/20 flex items-center gap-3">
+    <span class="material-symbols-outlined text-vert-apres" aria-hidden="true">check_circle</span>
+    <span id="pub-toast-msg" class="font-label text-label-md">Préparation du fichier PDF…</span>
+  </div>
+
+  <!-- WHATSAPP -->
+  <a href="https://wa.me/221772099538" target="_blank" rel="noopener noreferrer" aria-label="Contacter APRES sur WhatsApp" class="fixed bottom-6 right-6 z-40 inline-flex items-center justify-center w-14 h-14 rounded-full bg-vert-apres text-light-on-secondary shadow-lg">
+    <span class="material-symbols-outlined text-[28px]" aria-hidden="true">chat</span>
+  </a>
+
+  <script>
+    var currentCat = 'all';
+    function setCat(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.pub-chip').forEach(function(b) {
+        b.className = 'pub-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md';
+      });
+      btn.className = 'pub-chip px-3.5 py-1.5 rounded-full bg-bleu-profond text-blanc font-label text-label-md';
+      filterPubs();
+    }
+    function filterPubs() {
+      var q = document.getElementById('pub-search').value.toLowerCase().trim();
+      var yr = document.getElementById('pub-year').value;
+      var au = document.getElementById('pub-author').value;
+      var visible = 0;
+      document.querySelectorAll('.pub-card').forEach(function(c) {
+        var matchCat = currentCat === 'all' || c.dataset.cat === currentCat;
+        var matchYr = yr === 'all' || c.dataset.year === yr;
+        var matchAu = au === 'all' || c.dataset.author === au;
+        var matchQ = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
+        var show = matchCat && matchYr && matchAu && matchQ;
+        c.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+      document.getElementById('pub-count').textContent = visible + (visible > 1 ? ' publications disponibles' : ' publication disponible');
+    }
+    function sortPubs() {
+      var grid = document.getElementById('pub-grid');
+      var cards = Array.from(grid.querySelectorAll('.pub-card'));
+      var mode = document.getElementById('pub-sort').value;
+      cards.sort(function(a, b) {
+        return mode === 'relevance'
+          ? Number(b.dataset.rel) - Number(a.dataset.rel)
+          : Number(b.dataset.date) - Number(a.dataset.date);
+      });
+      cards.forEach(function(c) { grid.appendChild(c); });
+    }
+    function downloadToast(title) {
+      var toast = document.getElementById('pub-toast');
+      document.getElementById('pub-toast-msg').textContent = 'Téléchargement PDF : ' + title;
+      toast.classList.remove('hidden');
+      setTimeout(function() { toast.classList.add('hidden'); }, 3200);
+    }
+  </script>
+
+
+</body>

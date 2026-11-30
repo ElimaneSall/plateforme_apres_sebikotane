@@ -1,0 +1,209 @@
+    
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+<app-header></app-header>
+
+  <main class="flex-1">
+
+    <!-- EN-TÊTE ÉDITORIAL -->
+    <section class="bg-blanc border-b border-light-outline-variant py-10">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col gap-4">
+        <nav aria-label="Fil d&#39;Ariane">
+          <ol class="flex items-center gap-2 text-light-outline font-body text-body-sm">
+            <li><a href="../accueil-desktop/AccueilDesktop.html" class="hover:text-bleu-profond hover:underline">Accueil</a></li>
+            <li aria-hidden="true"><span class="material-symbols-outlined text-[16px]">chevron_right</span></li>
+            <li aria-current="page" class="text-bleu-profond font-label text-label-sm">Actualités et informations</li>
+          </ol>
+        </nav>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-bleu-profond">Actualités et informations</h1>
+            <p class="font-body text-body-lg text-light-outline mt-1">Le magazine éditorial d&#39;APRES DIGITAL : récits de terrain, analyses et vie associative à Sébikotane.</p>
+          </div>
+          <input type="search" id="news-search" oninput="filterNews()" placeholder="Rechercher un article…" aria-label="Rechercher un article" class="w-full md:w-72 px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none focus-visible:ring-2 focus-visible:ring-bleu-profond">
+        </div>
+
+        <!-- CATÉGORIES -->
+        <div class="flex flex-wrap gap-2 pt-2" role="tablist" aria-label="Filtrer par catégorie">
+          <button type="button" onclick="setNewsCat(&#39;all&#39;, this)" class="news-chip px-3.5 py-1.5 rounded-full bg-bleu-profond text-blanc font-label text-label-md">Tout</button>
+          <button type="button" onclick="setNewsCat(&#39;education&#39;, this)" class="news-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Éducation</button>
+          <button type="button" onclick="setNewsCat(&#39;sante&#39;, this)" class="news-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Santé</button>
+          <button type="button" onclick="setNewsCat(&#39;environnement&#39;, this)" class="news-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Environnement</button>
+          <button type="button" onclick="setNewsCat(&#39;jeunesse&#39;, this)" class="news-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Jeunesse</button>
+          <button type="button" onclick="setNewsCat(&#39;innovation&#39;, this)" class="news-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Innovation</button>
+          <button type="button" onclick="setNewsCat(&#39;solidarite&#39;, this)" class="news-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Solidarité</button>
+          <button type="button" onclick="setNewsCat(&#39;vie-associative&#39;, this)" class="news-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Vie associative</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. ACTUALITÉ PRINCIPALE -->
+    <section id="actualites-une" class="py-12 bg-light-surface">
+      <div class="max-w-7xl mx-auto px-6">
+        <article class="bg-blanc rounded-lg border border-light-outline-variant overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrClTilAmS0i-5YnNWHRIlLKmuENSRSo8KaIABEE9VOeii94tdooaHkL356cEl1L9l8Dd3o08MxjzQi1mPa-LGDCM2Hwc8368Chwwm_KYRSIzCjQtQWUwdFxHf1N4xUt2NS-UuLTi-dk2OihFKnd6nf4LL4h1bMnVYQY1lW_c23BdgiPnIKopA3tsge4NOtVTK6sBF-KD8_iXdhRWZUTTevLbJVZwe_kD_xBS358ABTsFUeBC61oiZVL" alt="Forum citoyen 2026 à Sébikotane" class="w-full h-80 lg:h-full object-cover" data-stitch-original-src="26175ed7cdc87b5c===../../images/news_featured.jpg">
+          </div>
+          <div class="lg:col-span-5 p-8 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center gap-3">
+                <span class="px-3 py-1 rounded-full bg-jaune-apres text-bleu-profond font-label text-label-md">À la une</span>
+                <span class="font-label text-label-sm text-light-outline">20 novembre 2026</span>
+              </div>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-bleu-profond">
+                Forum citoyen 2026 : restitutions et priorités pour la jeunesse de Sébikotane
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                Plus de 200 habitants, enseignants et bénévoles ont contribué aux ateliers de diagnostic territorial pour orienter les projets associatifs de 2027.
+              </p>
+            </div>
+            <div>
+              <a href="../article-detail-desktop/ArticleDetailDesktop.html" class="inline-flex items-center gap-2 px-5 py-3 rounded bg-bleu-profond text-blanc font-label text-label-lg hover:opacity-90">
+                Lire l&#39;article
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. DERNIÈRES ACTUALITÉS (6 CARTES) & 5. ARCHIVES -->
+    <section class="pb-16 bg-light-surface">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- 6 CARTES -->
+        <div class="lg:col-span-9">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-bleu-profond mb-6">Dernières actualités</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+
+            <article data-cat="innovation" data-ym="2026-11" class="news-card bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAV0s-8bgttO4l_-HsctFQnb4PsI6y1eM-MOP0DTIB6L1-7YiMbTeQxg7SSyfyD8Z5oq4pUU1Wz_78vn6kyVkiu7QiUojQw3u8MMn8mtwwZR8U-EodaqTo6CPvs1saAS-co8J08GkGo9T4OPOVIA0x1356riz436nKJcGkEvBIxcPhWi_wAlXlyUfw0K2RfLY5Xw7_b4Af9nZ5cKRspBZ_kYp7i4JzA_Fu91DY9bPyGLhgEEsiDI3vitEiF589MIU8" alt="Sebi Innovation Day" class="w-full h-44 object-cover" data-stitch-original-src="50e4b5af41d5a805===../../images/realisation_numerique.jpg">
+                <div class="p-5 flex flex-col gap-2">
+                  <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">Innovation</span><span class="font-body text-body-sm text-light-outline">12 nov. 2026</span></div>
+                  <h3 class="font-title text-title-md text-bleu-profond">Sebi Innovation Day : cap sur la robotique et l&#39;IA</h3>
+                  <p class="font-body text-body-sm text-light-on-surface">Les jeunes du Xaran Lab présentent leurs prototypes numériques.</p>
+                </div>
+              </div>
+              <div class="px-5 pb-5"><a href="../article-detail-desktop/ArticleDetailDesktop.html" class="font-label text-label-md text-bleu-profond hover:underline">Lire l&#39;article</a></div>
+            </article>
+
+            <article data-cat="environnement" data-ym="2026-11" class="news-card bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHptpoRWcNdvv7ftyoM453G8bexvNniorl5k3W8rLGmKj6CC_VSGy6xgecUypyPqfSYmbNObtYl_5gBwjJrnEBYDG9DZyDQHXWKMVuTCEGpG5uRBMhwFz13m1thN3EY56qWUQJ0_DeCQkSC4dauHp6M77qH6vNG-JcsDSeZQp80oy0qld5JC2Dn8ebqBex1ITe44MmMESj0iOB6ymBs_GLdJLT7g2-OxgL98S-KAZwvgFdsCsOjknqscqOVhIHAlGWzw" alt="Reboisement" class="w-full h-44 object-cover" data-stitch-original-src="557d80adfcf12db5===../../images/realisation_reboisement.jpg">
+                <div class="p-5 flex flex-col gap-2">
+                  <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">Environnement</span><span class="font-body text-body-sm text-light-outline">04 nov. 2026</span></div>
+                  <h3 class="font-title text-title-md text-bleu-profond">Bilan d&#39;étape de la campagne « Sébikotane Verte »</h3>
+                  <p class="font-body text-body-sm text-light-on-surface">Suivi écologique des plants mis en terre avec les comités.</p>
+                </div>
+              </div>
+              <div class="px-5 pb-5"><a href="../article-detail-desktop/ArticleDetailDesktop.html" class="font-label text-label-md text-bleu-profond hover:underline">Lire l&#39;article</a></div>
+            </article>
+
+            <article data-cat="sante" data-ym="2026-10" class="news-card bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC6YR3mGZNrfzxiKMqdN6oZEwQ0W05KylYHjhucET8JgqhUd9Qt0r4T1DG3tLRAn0Mx3MRhRFn18RYkpr2ca1vLx3x3kCSD8cl8cQHvsk6bJwkWDWtHnEG_xcay6MFbkH7MvPszcynVQUv5t9df0xhwtMAVnLyf2cO11l6fFnHKJoWHfUHu7-m3BTtB1zpCSnr_U0--nL8RvhrMaMh5Ol_Oi71n6Pe-jW6zTo860c_vIcf6KX-ZIch9HLH2LA" alt="Santé" class="w-full h-44 object-cover" data-stitch-original-src="bbb9154442a77cab===../../images/realisation_sante.jpg">
+                <div class="p-5 flex flex-col gap-2">
+                  <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">Santé</span><span class="font-body text-body-sm text-light-outline">25 oct. 2026</span></div>
+                  <h3 class="font-title text-title-md text-bleu-profond">Octobre Rose : sensibilisation et dépistage local</h3>
+                  <p class="font-body text-body-sm text-light-on-surface">Mobilisation des femmes et professionnels de santé.</p>
+                </div>
+              </div>
+              <div class="px-5 pb-5"><a href="../article-detail-desktop/ArticleDetailDesktop.html" class="font-label text-label-md text-bleu-profond hover:underline">Lire l&#39;article</a></div>
+            </article>
+
+            <article data-cat="education" data-ym="2026-10" class="news-card bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHjnR1Ns6FDYW9vumUZZ4QGmIb_Fr4Wb1yuWrGgeVaGPRCeXiqSUUj6GqfSHR2oL6j6AzwtyreEnK2fIwsE4-VRV7MDRIOu8RtlxeS1wW5QtQxFXqU9L_x06eJ9jnWzasaX-o4yyCbl-7A456Gv92CMYUFPtBRENYcyeaM8_njcj9e7hxEWSV86sch7JKqhNYujTrEfMwG0P1BWRMvOL0iMOG-1XdRfvLA1kjua-IIZSr4GjhyNQgDqO2z" alt="Éducation" class="w-full h-44 object-cover" data-stitch-original-src="2b5f4de2f929ec66===../../images/sebikotane_infra.jpg">
+                <div class="p-5 flex flex-col gap-2">
+                  <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">Éducation</span><span class="font-body text-body-sm text-light-outline">14 oct. 2026</span></div>
+                  <h3 class="font-title text-title-md text-bleu-profond">Préparation des Olympiades de Sébi 2027</h3>
+                  <p class="font-body text-body-sm text-light-on-surface">Réunion de cadrage avec les chefs d&#39;établissements.</p>
+                </div>
+              </div>
+              <div class="px-5 pb-5"><a href="../article-detail-desktop/ArticleDetailDesktop.html" class="font-label text-label-md text-bleu-profond hover:underline">Lire l&#39;article</a></div>
+            </article>
+
+            <article data-cat="solidarite" data-ym="2026-09" class="news-card bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCA2Enk1MDkGGNYJjklgNsz24inNVPylOmB9Pu0EjX5aSK4YCBtL6hfivKoF_79AQ_DDGFwSKDmtF1CvTAD3UMGunX1fHD38anh6Q38LVIdzQjPyysNFjjCYOummD6rfFJH-K3JF7QQiLo-FjCkYqqraZ7xCG97X-D0OjWZxe7Ecn4yUBfpGxjQ2vlxlC3LMAfjYyirniCAQ729vRuMGo1YfMJLtkizTXTOT4-bXbJRGahCJslqOVkQqw" alt="Solidarité" class="w-full h-44 object-cover" data-stitch-original-src="a527f7415f43041b===../../images/domaine_femmes.jpg">
+                <div class="p-5 flex flex-col gap-2">
+                  <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">Solidarité</span><span class="font-body text-body-sm text-light-outline">29 sept. 2026</span></div>
+                  <h3 class="font-title text-title-md text-bleu-profond">Appui aux groupements féminins de transformation</h3>
+                  <p class="font-body text-body-sm text-light-on-surface">Session de formation en gestion et conditionnement.</p>
+                </div>
+              </div>
+              <div class="px-5 pb-5"><a href="../article-detail-desktop/ArticleDetailDesktop.html" class="font-label text-label-md text-bleu-profond hover:underline">Lire l&#39;article</a></div>
+            </article>
+
+            <article data-cat="vie-associative" data-ym="2026-09" class="news-card bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTAReHKpnkSFQLl0Kd-DRH4ez6LebcwfRRWcVWi3epkp1WyktHUlCpajBUzylIzS9UyOCPJMtHOfXsbMVAoEY3JHx4Uh8nrkXI_obPSocATtURsw9wZWkweyo8uNRrlj0xNFqtyJxLOXejaNTwYSij0ysErVkihV3Knx7FO66Wg75SXqA5oWhgqT4toFpkuwmhhcTw2y3xfTyrKoajX7YGWtAHcpyP9AHCPj6jlpqYbfrW2dM_UPGf2FKPpDnSXnO_" alt="Vie associative" class="w-full h-44 object-cover" data-stitch-original-src="02fa1f0e8f73da85===../../images/presentation_community.jpg">
+                <div class="p-5 flex flex-col gap-2">
+                  <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">Vie associative</span><span class="font-body text-body-sm text-light-outline">15 sept. 2026</span></div>
+                  <h3 class="font-title text-title-md text-bleu-profond">Assemblée de rentrée des commissions APRES</h3>
+                  <p class="font-body text-body-sm text-light-on-surface">Feuille de route citoyenne et accueil des nouveaux bénévoles.</p>
+                </div>
+              </div>
+              <div class="px-5 pb-5"><a href="../article-detail-desktop/ArticleDetailDesktop.html" class="font-label text-label-md text-bleu-profond hover:underline">Lire l&#39;article</a></div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- 5. ARCHIVES PAR MOIS & ANNÉE -->
+        <aside class="lg:col-span-3 flex flex-col gap-6">
+          <div class="bg-blanc rounded-md border border-light-outline-variant p-6 flex flex-col gap-4">
+            <h2 class="font-title text-title-lg text-bleu-profond">Archives</h2>
+            <select id="arch-ym" onchange="filterNews()" aria-label="Filtrer les archives par mois et année" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-bleu-profond">
+              <option value="all">Tous les mois (2024–2026)</option>
+              <option value="2026-11">Novembre 2026</option>
+              <option value="2026-10">Octobre 2026</option>
+              <option value="2026-09">Septembre 2026</option>
+            </select>
+            <ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface border-t border-light-outline-variant pt-4">
+              <li class="flex justify-between"><span>2026</span><span class="text-light-outline">18 articles</span></li>
+              <li class="flex justify-between"><span>2025</span><span class="text-light-outline">24 articles</span></li>
+              <li class="flex justify-between"><span>2024</span><span class="text-light-outline">19 articles</span></li>
+            </ul>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+ <app-footer></app-footer>  
+
+  <a href="https://wa.me/221772099538" aria-label="Contacter APRES sur WhatsApp" class="fixed bottom-6 right-6 z-40 inline-flex items-center justify-center w-14 h-14 rounded-full bg-vert-apres text-light-on-secondary shadow-lg">
+    <span class="material-symbols-outlined text-[26px]" aria-hidden="true">chat</span>
+  </a>
+
+  <script>
+    let activeCat = 'all';
+    function setNewsCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.news-chip').forEach(b => {
+        b.classList.remove('bg-bleu-profond', 'text-blanc');
+        b.classList.add('bg-light-surface', 'text-vert-fonce', 'border', 'border-light-outline-variant');
+      });
+      btn.classList.add('bg-bleu-profond', 'text-blanc');
+      btn.classList.remove('bg-light-surface', 'text-vert-fonce', 'border', 'border-light-outline-variant');
+      filterNews();
+    }
+    function filterNews() {
+      const q = document.getElementById('news-search').value.toLowerCase();
+      const ym = document.getElementById('arch-ym').value;
+      document.querySelectorAll('.news-card').forEach(c => {
+        const okCat = activeCat === 'all' || c.dataset.cat === activeCat;
+        const okYm = ym === 'all' || c.dataset.ym === ym;
+        const okQ = c.textContent.toLowerCase().includes(q);
+        c.classList.toggle('hidden', !(okCat && okYm && okQ));
+      });
+    }
+  </script>
+
+
+</body>

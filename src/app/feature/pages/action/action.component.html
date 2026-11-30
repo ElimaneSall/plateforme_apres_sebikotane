@@ -1,0 +1,227 @@
+    
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- HEADER STICKY (Parité stricte) -->
+ <app-header></app-header>
+
+  <main class="flex-1">
+
+    <!-- HERO -->
+    <section class="bg-bleu-profond text-blanc py-14 border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col gap-4">
+        <nav aria-label="Fil d&#39;Ariane">
+          <ol class="flex items-center gap-2 text-blanc/80 font-body text-body-sm">
+            <li><a href="../accueil-desktop/AccueilDesktop.html" class="hover:text-blanc hover:underline">Accueil</a></li>
+            <li aria-hidden="true"><span class="material-symbols-outlined text-[16px]">chevron_right</span></li>
+            <li aria-current="page" class="text-jaune-apres font-label text-label-sm">Nos activités et réalisations</li>
+          </ol>
+        </nav>
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-blanc">Nos actions sur le terrain</h1>
+        <p data-design-text-token="title-lg" class="font-title text-title-lg text-blanc/90 max-w-2xl">
+          Découvrez les initiatives, les réalisations et les engagements qui font vivre notre mouvement.
+        </p>
+      </div>
+    </section>
+
+    <!-- FILTRES ET RECHERCHE -->
+    <section class="bg-blanc border-b border-light-outline-variant py-6">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col gap-5">
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrer par domaine">
+          <button type="button" onclick="setChip(&#39;all&#39;, this)" class="act-chip px-3.5 py-1.5 rounded-full bg-bleu-profond text-blanc font-label text-label-md">Toutes les activités</button>
+          <button type="button" onclick="setChip(&#39;education&#39;, this)" class="act-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Éducation</button>
+          <button type="button" onclick="setChip(&#39;sante&#39;, this)" class="act-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Santé</button>
+          <button type="button" onclick="setChip(&#39;environnement&#39;, this)" class="act-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Environnement</button>
+          <button type="button" onclick="setChip(&#39;numerique&#39;, this)" class="act-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Numérique</button>
+          <button type="button" onclick="setChip(&#39;social&#39;, this)" class="act-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Social</button>
+          <button type="button" onclick="setChip(&#39;citoyennete&#39;, this)" class="act-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Citoyenneté</button>
+          <button type="button" onclick="setChip(&#39;sport&#39;, this)" class="act-chip px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-vert-fonce font-label text-label-md">Sport et culture</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <input type="search" id="f-search" oninput="applyFilters()" placeholder="Rechercher une activité…" aria-label="Rechercher une activité" class="w-full px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none focus-visible:ring-2 focus-visible:ring-bleu-profond">
+          <select id="f-year" onchange="applyFilters()" aria-label="Filtrer par année" class="w-full px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none focus-visible:ring-2 focus-visible:ring-bleu-profond">
+            <option value="all">Toutes les années</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+          </select>
+          <select id="f-dom" onchange="applyFilters()" aria-label="Filtrer par domaine" class="w-full px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none focus-visible:ring-2 focus-visible:ring-bleu-profond">
+            <option value="all">Tous les domaines</option>
+            <option value="education">Éducation</option>
+            <option value="sante">Santé</option>
+            <option value="environnement">Environnement</option>
+            <option value="numerique">Numérique</option>
+            <option value="social">Social</option>
+            <option value="citoyennete">Citoyenneté</option>
+            <option value="sport">Sport et culture</option>
+          </select>
+          <select id="f-type" onchange="applyFilters()" aria-label="Filtrer par type d&#39;activité" class="w-full px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none focus-visible:ring-2 focus-visible:ring-bleu-profond">
+            <option value="all">Tous les types</option>
+            <option value="atelier">Atelier / Formation</option>
+            <option value="campagne">Campagne terrain</option>
+            <option value="evenement">Événement / Concours</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRILLE DES ACTIVITÉS -->
+    <section id="liste-activites" class="py-14 bg-light-surface">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
+
+          <article data-dom="environnement" data-year="2026" data-type="campagne" class="act-card bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHptpoRWcNdvv7ftyoM453G8bexvNniorl5k3W8rLGmKj6CC_VSGy6xgecUypyPqfSYmbNObtYl_5gBwjJrnEBYDG9DZyDQHXWKMVuTCEGpG5uRBMhwFz13m1thN3EY56qWUQJ0_DeCQkSC4dauHp6M77qH6vNG-JcsDSeZQp80oy0qld5JC2Dn8ebqBex1ITe44MmMESj0iOB6ymBs_GLdJLT7g2-OxgL98S-KAZwvgFdsCsOjknqscqOVhIHAlGWzw" alt="Campagne Sébikotane Verte" class="w-full h-52 object-cover" data-stitch-original-src="557d80adfcf12db5===../../images/realisation_reboisement.jpg">
+              <div class="p-6 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">Environnement</span>
+                  <span class="font-label text-label-sm text-light-outline tabular-nums">18 oct. 2026</span>
+                </div>
+                <h2 class="font-title text-title-lg text-bleu-profond">Campagne « Sébikotane Verte »</h2>
+                <p class="font-body text-body-sm text-light-outline">Lieu : Axes scolaires &amp; Forêt classée</p>
+                <p class="font-body text-body-md text-light-on-surface">Plantation communautaire et sensibilisation des jeunes à l&#39;entretien des arbres.</p>
+                <p class="font-label text-label-sm text-light-success">Bénéficiaires : Données à vérifier (Admin)</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6">
+              <a href="../activite-detail-desktop/ActiviteDetailDesktop.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-jaune-apres text-bleu-profond font-label text-label-lg hover:brightness-95">Voir le compte rendu</a>
+            </footer>
+          </article>
+
+          <article data-dom="numerique" data-year="2026" data-type="atelier" class="act-card bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAV0s-8bgttO4l_-HsctFQnb4PsI6y1eM-MOP0DTIB6L1-7YiMbTeQxg7SSyfyD8Z5oq4pUU1Wz_78vn6kyVkiu7QiUojQw3u8MMn8mtwwZR8U-EodaqTo6CPvs1saAS-co8J08GkGo9T4OPOVIA0x1356riz436nKJcGkEvBIxcPhWi_wAlXlyUfw0K2RfLY5Xw7_b4Af9nZ5cKRspBZ_kYp7i4JzA_Fu91DY9bPyGLhgEEsiDI3vitEiF589MIU8" alt="Xaran Lab et camps numériques" class="w-full h-52 object-cover" data-stitch-original-src="50e4b5af41d5a805===../../images/realisation_numerique.jpg">
+              <div class="p-6 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">Numérique</span>
+                  <span class="font-label text-label-sm text-light-outline tabular-nums">14 sept. 2026</span>
+                </div>
+                <h2 class="font-title text-title-lg text-bleu-profond">Camp Numérique Xaran Lab</h2>
+                <p class="font-body text-body-sm text-light-outline">Lieu : Centre Tadjabone, Sébikotane</p>
+                <p class="font-body text-body-md text-light-on-surface">Initiation pratique à la bureautique, à la robotique et à l&#39;intelligence artificielle.</p>
+                <p class="font-label text-label-sm text-light-success">Bénéficiaires : Données à vérifier (Admin)</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6">
+              <a href="../activite-detail-desktop/ActiviteDetailDesktop.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-jaune-apres text-bleu-profond font-label text-label-lg hover:brightness-95">Voir le compte rendu</a>
+            </footer>
+          </article>
+
+          <article data-dom="sante" data-year="2026" data-type="campagne" class="act-card bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC6YR3mGZNrfzxiKMqdN6oZEwQ0W05KylYHjhucET8JgqhUd9Qt0r4T1DG3tLRAn0Mx3MRhRFn18RYkpr2ca1vLx3x3kCSD8cl8cQHvsk6bJwkWDWtHnEG_xcay6MFbkH7MvPszcynVQUv5t9df0xhwtMAVnLyf2cO11l6fFnHKJoWHfUHu7-m3BTtB1zpCSnr_U0--nL8RvhrMaMh5Ol_Oi71n6Pe-jW6zTo860c_vIcf6KX-ZIch9HLH2LA" alt="Santé communautaire" class="w-full h-52 object-cover" data-stitch-original-src="bbb9154442a77cab===../../images/realisation_sante.jpg">
+              <div class="p-6 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">Santé</span>
+                  <span class="font-label text-label-sm text-light-outline tabular-nums">22 août 2026</span>
+                </div>
+                <h2 class="font-title text-title-lg text-bleu-profond">Journée « 5 min de la santé »</h2>
+                <p class="font-body text-body-sm text-light-outline">Lieu : Quartiers de Sébikotane</p>
+                <p class="font-body text-body-md text-light-on-surface">Prévention du cancer du sein, santé alimentaire, secourisme et don de sang.</p>
+                <p class="font-label text-label-sm text-light-success">Bénéficiaires : Données à vérifier (Admin)</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6">
+              <a href="../activite-detail-desktop/ActiviteDetailDesktop.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-jaune-apres text-bleu-profond font-label text-label-lg hover:brightness-95">Voir le compte rendu</a>
+            </footer>
+          </article>
+
+          <article data-dom="education" data-year="2025" data-type="evenement" class="act-card bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHjnR1Ns6FDYW9vumUZZ4QGmIb_Fr4Wb1yuWrGgeVaGPRCeXiqSUUj6GqfSHR2oL6j6AzwtyreEnK2fIwsE4-VRV7MDRIOu8RtlxeS1wW5QtQxFXqU9L_x06eJ9jnWzasaX-o4yyCbl-7A456Gv92CMYUFPtBRENYcyeaM8_njcj9e7hxEWSV86sch7JKqhNYujTrEfMwG0P1BWRMvOL0iMOG-1XdRfvLA1kjua-IIZSr4GjhyNQgDqO2z" alt="Olympiades de Sébi" class="w-full h-52 object-cover" data-stitch-original-src="2b5f4de2f929ec66===../../images/sebikotane_infra.jpg">
+              <div class="p-6 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">Éducation</span>
+                  <span class="font-label text-label-sm text-light-outline tabular-nums">12 juin 2025</span>
+                </div>
+                <h2 class="font-title text-title-lg text-bleu-profond">Olympiades de Sébi</h2>
+                <p class="font-body text-body-sm text-light-outline">Lieu : Lycée de Sébikotane</p>
+                <p class="font-body text-body-md text-light-on-surface">Épreuves académiques, dictée, débats citoyens et remise des prix d&#39;excellence.</p>
+                <p class="font-label text-label-sm text-light-success">Bénéficiaires : Données à vérifier (Admin)</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6">
+              <a href="../activite-detail-desktop/ActiviteDetailDesktop.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-jaune-apres text-bleu-profond font-label text-label-lg hover:brightness-95">Voir le compte rendu</a>
+            </footer>
+          </article>
+
+          <article data-dom="citoyennete" data-year="2025" data-type="campagne" class="act-card bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTdJR9DL_SR3m2GoNl-fw-3WXStt5QSWw2qs0KE7ygKL4mnvA41hYUpG4n0Wp-0T06jpszHvqCRNH3vstPp1p-D45Sm4wrhvEcI9Psa6YZ2sXjuIm2oVLMHeItN8KUOGAmV724VPgUOErPctuq6vNndcBqj_8neWhY13KW3K0VI9IlX5ShibY_e19KIz-YfjRV0qo9qjQJGEoXm342pas3DmWtbj9wTp2PVK64195C7wodylRwqE9k" alt="Vacances citoyennes" class="w-full h-52 object-cover" data-stitch-original-src="3ece1fff101b3e9f===../../images/event_citoyen.jpg">
+              <div class="p-6 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">Citoyenneté</span>
+                  <span class="font-label text-label-sm text-light-outline tabular-nums">10 sept. 2025</span>
+                </div>
+                <h2 class="font-title text-title-lg text-bleu-profond">Vacances citoyennes &amp; Set Setal</h2>
+                <p class="font-body text-body-sm text-light-outline">Lieu : Place centrale, Sébikotane</p>
+                <p class="font-body text-body-md text-light-on-surface">Mobilisation civique, sensibilisation juridique et nettoiement participatif.</p>
+                <p class="font-label text-label-sm text-light-success">Bénéficiaires : Données à vérifier (Admin)</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6">
+              <a href="../activite-detail-desktop/ActiviteDetailDesktop.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-jaune-apres text-bleu-profond font-label text-label-lg hover:brightness-95">Voir le compte rendu</a>
+            </footer>
+          </article>
+
+          <article data-dom="sport" data-year="2024" data-type="evenement" class="act-card bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDuciouq4ROqGehTmO2WmCByhKccYygv47rFH-nMZx26xZItof_GHJZWZnVpm25KueEQEDYhCnzlQTn9qjBt4eT_oajUqovUTGPNmU8Hw31APsNIjbJ9Gu566vmyzd9yo7aI2JoSeGW_Madj-WL1v9CWEandgTMgb6Pi9kXhXcu5yG19sFK-ZvetdAgPFB_S0at5m127sQx5Of1VAPEb5BeFE_LeSflXIqn0DjYkgYhYvxrqrWAcSDB" alt="Tournois inter-écoles" class="w-full h-52 object-cover" data-stitch-original-src="bac081307f6bd1a2===../../images/domaine_sport.jpg">
+              <div class="p-6 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">Sport et culture</span>
+                  <span class="font-label text-label-sm text-light-outline tabular-nums">04 mai 2024</span>
+                </div>
+                <h2 class="font-title text-title-lg text-bleu-profond">Tournois inter-écoles</h2>
+                <p class="font-body text-body-sm text-light-outline">Lieu : Terrain municipal, Sébikotane</p>
+                <p class="font-body text-body-md text-light-on-surface">Rencontres sportives scolaires et animations culturelles pour la jeunesse.</p>
+                <p class="font-label text-label-sm text-light-success">Bénéficiaires : Données à vérifier (Admin)</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6">
+              <a href="../activite-detail-desktop/ActiviteDetailDesktop.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-jaune-apres text-bleu-profond font-label text-label-lg hover:brightness-95">Voir le compte rendu</a>
+            </footer>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+<app-footer></app-footer>
+
+  <a href="https://wa.me/221772099538" aria-label="Contacter APRES sur WhatsApp" class="fixed bottom-6 right-6 z-40 inline-flex items-center justify-center w-14 h-14 rounded-full bg-vert-apres text-light-on-secondary shadow-lg">
+    <span class="material-symbols-outlined text-[26px]" aria-hidden="true">chat</span>
+  </a>
+
+  <script>
+    let activeChip = 'all';
+    function setChip(cat, btn) {
+      activeChip = cat;
+      document.querySelectorAll('.act-chip').forEach(b => {
+        b.classList.remove('bg-bleu-profond', 'text-blanc');
+        b.classList.add('bg-light-surface', 'text-vert-fonce', 'border', 'border-light-outline-variant');
+      });
+      btn.classList.add('bg-bleu-profond', 'text-blanc');
+      btn.classList.remove('bg-light-surface', 'text-vert-fonce', 'border', 'border-light-outline-variant');
+      applyFilters();
+    }
+    function applyFilters() {
+      const q = document.getElementById('f-search').value.toLowerCase();
+      const yr = document.getElementById('f-year').value;
+      const dm = document.getElementById('f-dom').value;
+      const tp = document.getElementById('f-type').value;
+      document.querySelectorAll('.act-card').forEach(c => {
+        const okChip = activeChip === 'all' || c.dataset.dom === activeChip;
+        const okYr = yr === 'all' || c.dataset.year === yr;
+        const okDm = dm === 'all' || c.dataset.dom === dm;
+        const okTp = tp === 'all' || c.dataset.type === tp;
+        const okQ = c.textContent.toLowerCase().includes(q);
+        c.classList.toggle('hidden', !(okChip && okYr && okDm && okTp && okQ));
+      });
+    }
+  </script>
+
+
+</body>
