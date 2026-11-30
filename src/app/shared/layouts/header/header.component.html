@@ -21,13 +21,26 @@
         <a [routerLink]="'/contact'" class="font-label text-label-md text-vert-fonce hover:text-bleu-profond transition-colors">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2.5 shrink-0">
-        <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded border border-bleu-profond bg-blanc text-bleu-profond font-label hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap">
-          <span data-design-text-token="label-lg">Devenir membre</span>
-        </button>
-        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-4 py-2.5 rounded bg-jaune-apres text-bleu-profond font-label shadow-sm hover:brightness-95 transition-all duration-state-change whitespace-nowrap">
-          <span data-design-text-token="label-lg">Faire un don</span>
-        </button>
-      </div>
+<div class="flex items-center gap-2.5 shrink-0">
+  <a
+    [routerLink]="'/devenir-membre'"
+    routerLinkActive="ring-2 ring-vert-apres"
+    data-component-id="button-tertiary"
+    data-component-type="button"
+    data-component-variant="tertiary"
+    class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded border border-bleu-profond bg-blanc text-bleu-profond font-label hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap">
+    <span data-design-text-token="label-lg">Devenir membre</span>
+  </a>
+
+  <a
+    [routerLink]="'/faire-don'"
+    routerLinkActive="ring-2 ring-bleu-profond"
+    data-component-id="button-primary"
+    data-component-type="button"
+    data-component-variant="primary"
+    class="inline-flex items-center justify-center px-4 py-2.5 rounded bg-jaune-apres text-bleu-profond font-label shadow-sm hover:brightness-95 transition-all duration-state-change whitespace-nowrap">
+    <span data-design-text-token="label-lg">Faire un don</span>
+  </a>
+</div>
     </div>
   </header>

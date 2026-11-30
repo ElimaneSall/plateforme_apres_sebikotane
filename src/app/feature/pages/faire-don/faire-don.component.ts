@@ -6,7 +6,6 @@ import { HeaderComponent } from 'src/app/shared/layouts/header/header.component'
   selector: 'app-faire-don',
   templateUrl: './faire-don.component.html',
   styleUrls: ['./faire-don.component.scss'],
-
     imports: [HeaderComponent, FooterComponent],
     standalone: true
 })

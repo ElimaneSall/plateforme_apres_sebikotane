@@ -54,7 +54,7 @@ component: AssociationComponent  },
    {
     path:'publications',
     component: PublicationComponent
-  }
+  },
 ];
 
 @NgModule({

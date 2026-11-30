@@ -6,7 +6,6 @@ import { HeaderComponent } from 'src/app/shared/layouts/header/header.component'
   selector: 'app-devenir-membre',
   templateUrl: './devenir-membre.component.html',
   styleUrls: ['./devenir-membre.component.scss'],
-
     imports: [HeaderComponent, FooterComponent],
     standalone: true
 })
