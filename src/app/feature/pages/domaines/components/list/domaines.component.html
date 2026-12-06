@@ -1,0 +1,72 @@
+<!-- domaines.component.html -->
+<!-- HERO -->
+<section class="bg-bleu-profond text-blanc py-14 border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col gap-4">
+    <nav aria-label="Fil d'Ariane">
+      <ol class="flex items-center gap-2 text-blanc/80 font-body text-body-sm">
+        <li><a routerLink="/" class="hover:text-blanc hover:underline">Accueil</a></li>
+        <li aria-hidden="true"><span class="material-symbols-outlined text-[16px]">chevron_right</span></li>
+        <li aria-current="page" class="text-jaune-apres font-label text-label-sm">Nos domaines d'intervention</li>
+      </ol>
+    </nav>
+    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-blanc max-w-3xl text-balance">
+      Agir aujourd'hui pour construire demain.
+    </h1>
+    <p class="font-title text-title-lg text-blanc/90 max-w-2xl text-pretty">
+      Des initiatives concrètes au service des populations et du développement de Sébikotane.
+    </p>
+  </div>
+</section>
+
+<!-- GRILLE DES 9 DOMAINES -->
+<section class="py-16 bg-light-surface">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div *ngIf="loading" class="text-center py-10 text-light-outline">Chargement…</div>
+
+    <div *ngIf="!loading"
+         class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
+      <article *ngFor="let d of domaines; trackBy: trackById"
+               class="bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+        <div>
+          <div class="relative h-52">
+            <img [src]="d.heroImg" [alt]="d.nom" class="w-full h-full object-cover">
+            <span class="absolute bottom-3 left-4 w-11 h-11 rounded bg-blanc text-bleu-profond shadow-md flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">{{ d.icone }}</span>
+            </span>
+          </div>
+          <div class="p-6 flex flex-col gap-2">
+            <h2 class="font-title text-title-lg text-bleu-profond">{{ d.nom }}</h2>
+            <p class="font-body text-body-md text-light-on-surface">{{ d.sousTitre }}</p>
+          </div>
+        </div>
+        <footer class="px-6 pb-6">
+          <a [routerLink]="['/domaines', d.id]"
+             class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-jaune-apres text-bleu-profond font-label text-label-lg hover:brightness-95">
+            Découvrir nos actions
+          </a>
+        </footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="py-16 bg-vert-clair border-t border-light-outline-variant">
+  <div class="max-w-4xl mx-auto px-6 text-center flex flex-col items-center gap-5">
+    <h2 class="font-headline text-headline-lg text-bleu-profond">Soutenez nos initiatives</h2>
+    <p class="font-body text-body-lg text-vert-fonce max-w-2xl">
+      Chaque adhésion, chaque don et chaque heure de bénévolat renforce l'impact de nos programmes à Sébikotane.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <a routerLink="/faire-don"
+         class="px-6 py-3 rounded bg-jaune-apres text-bleu-profond font-label text-label-lg shadow-sm hover:brightness-95">
+        Faire un don
+      </a>
+      <a routerLink="/devenir-membre"
+         class="px-6 py-3 rounded bg-bleu-profond text-blanc font-label text-label-lg hover:opacity-90">
+        Devenir membre
+      </a>
+    </div>
+  </div>
+</section>

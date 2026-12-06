@@ -1,0 +1,138 @@
+<!-- action-detail.component.html -->
+<div *ngIf="action; else notFound">
+
+  <!-- HERO ACTIVITÉ -->
+  <section class="relative w-full min-h-[420px] flex items-center overflow-hidden bg-bleu-profond">
+    <img [src]="action.image" [alt]="action.titre"
+         class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-bleu-profond/85 md:bg-gradient-to-r md:from-bleu-profond/95 md:via-bleu-profond/85 md:to-bleu-profond/50"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-12 w-full flex flex-col gap-4">
+      <nav aria-label="Fil d'Ariane">
+        <ol class="flex items-center gap-2 text-blanc/80 font-body text-body-sm">
+          <li><a routerLink="/" class="hover:text-blanc">Accueil</a></li>
+          <li aria-hidden="true"><span class="material-symbols-outlined text-[16px]">chevron_right</span></li>
+          <li><a routerLink="/actions" class="hover:text-blanc">Nos actions</a></li>
+          <li aria-hidden="true"><span class="material-symbols-outlined text-[16px]">chevron_right</span></li>
+          <li aria-current="page" class="text-jaune-apres font-label text-label-sm">{{ action.titre }}</li>
+        </ol>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="px-3 py-1 rounded-full bg-vert-apres text-light-on-secondary font-label text-label-md">
+          {{ action.domaineLabel }}
+        </span>
+        <span class="font-label text-label-md text-blanc/90">
+          {{ action.dateLabel }} · {{ action.lieu }}
+        </span>
+      </div>
+
+      <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-blanc max-w-3xl">
+        {{ action.titre }}
+      </h1>
+
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <button type="button" (click)="downloadPdf()"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-jaune-apres text-bleu-profond font-label text-label-lg hover:brightness-95">
+          <span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+          Télécharger le compte rendu PDF
+        </button>
+        <button type="button" (click)="shareWhatsApp(action.titre)"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-vert-apres text-light-on-secondary font-label text-label-md">
+          Partager sur WhatsApp
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENU ÉDITORIAL -->
+  <section class="py-14 bg-blanc border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-8 flex flex-col gap-8">
+        <div *ngIf="action.presentation">
+          <h2 class="font-headline text-headline-md text-bleu-profond mb-3">Présentation de l'activité</h2>
+          <p class="font-body text-body-lg text-light-on-surface">{{ action.presentation }}</p>
+        </div>
+        <div *ngIf="action.contexteObjectifs">
+          <h2 class="font-headline text-headline-md text-bleu-profond mb-3">Contexte et objectifs</h2>
+          <p class="font-body text-body-md text-light-on-surface">{{ action.contexteObjectifs }}</p>
+        </div>
+        <div *ngIf="action.deroulementResultats">
+          <h2 class="font-headline text-headline-md text-bleu-profond mb-3">Déroulement & Résultats obtenus</h2>
+          <p class="font-body text-body-md text-light-on-surface">{{ action.deroulementResultats }}</p>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4 flex flex-col gap-5">
+        <div class="p-6 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+          <h3 class="font-title text-title-md text-bleu-profond">Bénéficiaires & Impact</h3>
+          <p class="font-body text-body-md text-light-on-surface">{{ action.impact }}</p>
+          <p class="font-label text-label-sm text-light-success">Chiffres exacts vérifiables depuis l'administration.</p>
+        </div>
+        <div *ngIf="action.partenaires?.length"
+             class="p-6 rounded-md bg-vert-clair border border-light-outline-variant flex flex-col gap-3">
+          <h3 class="font-title text-title-md text-bleu-profond">Partenaires mobilisés</h3>
+          <ul class="list-disc pl-5 font-body text-body-sm text-vert-fonce flex flex-col gap-1">
+            <li *ngFor="let p of action.partenaires">{{ p }}</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- GALERIE, VIDÉO & ACTIVITÉS SIMILAIRES -->
+  <section class="py-14 bg-light-surface">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col gap-10">
+
+      <div>
+        <h2 class="font-headline text-headline-md text-bleu-profond mb-5">Galerie photographique & Vidéo</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <img *ngFor="let img of action.galerie" [src]="img" alt="Galerie"
+               class="w-full h-48 object-cover rounded border border-light-outline-variant">
+
+          <div *ngIf="action.videoUrl"
+               class="relative rounded overflow-hidden border border-light-outline-variant bg-bleu-profond flex items-center justify-center h-48">
+            <img [src]="action.videoUrl" alt="Vidéo récapitulative"
+                 class="absolute inset-0 w-full h-full object-cover opacity-60">
+            <button type="button"
+                    class="relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-jaune-apres text-bleu-profond font-label text-label-md">
+              <span class="material-symbols-outlined text-[20px]">play_arrow</span>Vidéo récapitulative
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="action.activitesSimilaires?.length">
+        <h2 class="font-headline text-headline-md text-bleu-profond mb-5">Activités similaires</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <a *ngFor="let s of action.activitesSimilaires"
+             [routerLink]="['/actions', s.id]"
+             class="p-5 rounded-md bg-blanc border border-light-outline-variant flex items-center gap-4 hover:border-bleu-profond">
+            <img [src]="s.image" [alt]="s.titre" class="w-24 h-20 rounded object-cover shrink-0">
+            <div>
+              <span class="font-label text-label-sm text-light-success">{{ s.categorie }}</span>
+              <h3 class="font-title text-title-md text-bleu-profond">{{ s.titre }}</h3>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOAST PDF -->
+  <div *ngIf="toastPdfVisible"
+       class="fixed bottom-24 right-6 z-50 bg-bleu-profond text-blanc px-5 py-3.5 rounded-md shadow-lg flex items-center gap-3">
+    <span class="material-symbols-outlined text-vert-apres">check_circle</span>
+    <span class="font-label text-label-md">Téléchargement du compte rendu…</span>
+  </div>
+</div>
+
+<ng-template #notFound>
+  <div class="max-w-3xl mx-auto px-6 py-20 text-center">
+    <h2 class="font-headline text-headline-lg text-bleu-profond">Activité introuvable</h2>
+    <p class="mt-2 text-light-outline">Aucune activité ne correspond à « {{ actionId }} ».</p>
+    <a routerLink="/actions"
+       class="inline-block mt-6 px-5 py-2.5 rounded bg-bleu-profond text-blanc font-label">
+      Voir toutes les actions
+    </a>
+  </div>
+</ng-template>

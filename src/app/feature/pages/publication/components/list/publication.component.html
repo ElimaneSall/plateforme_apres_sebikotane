@@ -1,0 +1,165 @@
+<!-- publication.component.html -->
+<!-- 1. EN-TÊTE BIBLIOTHÈQUE NUMÉRIQUE -->
+<section class="bg-bleu-profond text-blanc py-14 border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col gap-5">
+    <nav aria-label="Fil d'Ariane">
+      <ol class="flex items-center gap-2 text-blanc/80 font-body text-body-sm">
+        <li><a routerLink="/" class="hover:text-blanc hover:underline">Accueil</a></li>
+        <li aria-hidden="true"><span class="material-symbols-outlined text-[16px]">chevron_right</span></li>
+        <li aria-current="page" class="text-jaune-apres font-label text-label-sm">Publications & Bibliothèque numérique</li>
+      </ol>
+    </nav>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-8 flex flex-col gap-3">
+        <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-blanc text-balance">
+          S'informer, apprendre et comprendre notre territoire.
+        </h1>
+        <p class="font-body text-body-lg text-blanc/90 max-w-2xl text-pretty">
+          Retrouvez nos rapports, études, analyses, guides et ressources documentaires.
+        </p>
+      </div>
+      <div class="lg:col-span-4 flex lg:justify-end">
+        <div class="bg-blanc/10 border border-blanc/20 rounded-md px-5 py-4 flex items-center gap-4">
+          <span class="material-symbols-outlined text-[28px] text-jaune-apres">menu_book</span>
+          <div>
+            <p class="font-title text-title-md text-blanc tabular-nums">
+              {{ publications.length }} documents de référence
+            </p>
+            <p class="font-body text-body-sm text-blanc/80">Archives ouvertes · Format PDF</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. BARRE DE RECHERCHE, FILTRES ET TRI -->
+<section class="bg-blanc border-b border-light-outline-variant py-6">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col gap-5">
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+      <div class="md:col-span-4 relative">
+        <span class="material-symbols-outlined text-[20px] text-light-outline absolute left-3.5 top-1/2 -translate-y-1/2">search</span>
+        <input type="search"
+               (input)="onSearch($any($event.target).value)"
+               placeholder="Rechercher un titre, mot-clé…"
+               class="w-full pl-10 pr-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none">
+      </div>
+      <div class="md:col-span-2">
+        <select (change)="onAnneeChange($any($event.target).value)"
+                class="w-full px-3.5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none">
+          <option value="all">Toutes les années</option>
+          <option *ngFor="let a of annees" [value]="a">{{ a }}</option>
+        </select>
+      </div>
+      <div class="md:col-span-3">
+        <select (change)="onAuteurChange($any($event.target).value)"
+                class="w-full px-3.5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none">
+          <option value="all">Tous les auteurs</option>
+          <option *ngFor="let a of auteurs" [value]="a">{{ a }}</option>
+        </select>
+      </div>
+      <div class="md:col-span-3">
+        <select (change)="onTriChange($any($event.target).value)"
+                class="w-full px-3.5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none">
+          <option *ngFor="let t of triOptions" [value]="t.value">{{ t.label }}</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- CHIPS CATÉGORIES -->
+    <div class="flex flex-wrap gap-2" role="tablist">
+      <button type="button" (click)="setCategorie('all')"
+              class="pub-chip px-3.5 py-1.5 rounded-full font-label text-label-md"
+              [class.bg-bleu-profond]="activeCat === 'all'"
+              [class.text-blanc]="activeCat === 'all'"
+              [class.bg-light-surface]="activeCat !== 'all'"
+              [class.text-vert-fonce]="activeCat !== 'all'"
+              [class.border]="activeCat !== 'all'"
+              [class.border-light-outline-variant]="activeCat !== 'all'">
+        Toutes
+      </button>
+      <button *ngFor="let c of categories"
+              type="button" (click)="setCategorie($any(c.value))"
+              class="pub-chip px-3.5 py-1.5 rounded-full font-label text-label-md"
+              [class.bg-bleu-profond]="activeCat === c.value"
+              [class.text-blanc]="activeCat === c.value"
+              [class.bg-light-surface]="activeCat !== c.value"
+              [class.text-vert-fonce]="activeCat !== c.value"
+              [class.border]="activeCat !== c.value"
+              [class.border-light-outline-variant]="activeCat !== c.value">
+        {{ c.label }}
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 3. GRILLE DES CARTES DOCUMENTAIRES -->
+<section class="py-12 bg-light-surface">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex items-center justify-between mb-6">
+      <p class="font-label text-label-md text-light-outline tabular-nums">
+        {{ publications.length }} publication<span *ngIf="publications.length > 1">s</span> disponible<span *ngIf="publications.length > 1">s</span>
+      </p>
+    </div>
+
+    <div *ngIf="loading" class="text-center py-10 text-light-outline">Chargement…</div>
+    <div *ngIf="!loading && publications.length === 0" class="text-center py-10 text-light-outline">
+      Aucune publication ne correspond aux critères.
+    </div>
+
+    <div *ngIf="!loading && publications.length"
+         class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+      <article *ngFor="let p of publications; trackBy: trackById"
+               class="bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+        <div>
+          <div class="relative h-52 bg-bleu-profond overflow-hidden">
+            <img [src]="p.imageCouverture" [alt]="p.titre"
+                 class="w-full h-full object-cover opacity-75">
+            <div class="absolute inset-0 bg-gradient-to-t from-bleu-profond/95 via-bleu-profond/40 to-transparent"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-bleu-profond text-jaune-apres font-label text-label-sm">
+              {{ p.format }} · {{ p.taille }}
+            </span>
+            <div class="absolute bottom-3 left-3 right-3">
+              <p class="font-label text-label-sm text-blanc/85">{{ p.auteur }} · {{ p.annee }}</p>
+            </div>
+          </div>
+          <div class="p-5 flex flex-col gap-2">
+            <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">
+              {{ p.categorieLabel }}
+            </span>
+            <h2 class="font-title text-title-md text-bleu-profond">{{ p.titre }}</h2>
+            <p class="font-body text-body-sm text-light-outline">{{ p.auteur }} · {{ p.dateLabel }}</p>
+            <p class="font-body text-body-sm text-light-on-surface text-pretty">{{ p.resume }}</p>
+          </div>
+        </div>
+        <div class="p-5 pt-0 flex items-center gap-2">
+          <a [routerLink]="['/publications', p.id]"
+             class="flex-1 inline-flex items-center justify-center px-3 py-2 rounded bg-bleu-profond text-blanc font-label text-label-md">
+            Consulter
+          </a>
+          <button type="button" (click)="downloadPdf(p)"
+                  class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded border border-bleu-profond text-bleu-profond font-label text-label-md"
+                  aria-label="Télécharger le PDF">
+            <span class="material-symbols-outlined text-[18px]">download</span>
+            <span>PDF</span>
+          </button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TOAST TÉLÉCHARGEMENT -->
+<div *ngIf="toastVisible"
+     class="fixed bottom-24 right-6 z-50 bg-bleu-profond text-blanc px-5 py-3.5 rounded-md shadow-lg border border-blanc/20 flex items-center gap-3">
+  <span class="material-symbols-outlined text-vert-apres">check_circle</span>
+  <span class="font-label text-label-md">{{ toastMessage }}</span>
+</div>
+
+<!-- WHATSAPP FLOTTANT -->
+<a href="https://wa.me/221772099538" target="_blank" rel="noopener noreferrer"
+   aria-label="Contacter APRES sur WhatsApp"
+   class="fixed bottom-6 right-6 z-40 inline-flex items-center justify-center w-14 h-14 rounded-full bg-vert-apres text-light-on-secondary shadow-lg">
+  <span class="material-symbols-outlined text-[28px]">chat</span>
+</a>

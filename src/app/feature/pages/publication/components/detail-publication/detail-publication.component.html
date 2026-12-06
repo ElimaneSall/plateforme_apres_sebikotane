@@ -1,0 +1,155 @@
+<!-- detail-publication.component.html -->
+<div *ngIf="publication; else notFound">
+
+  <!-- EN-TÊTE FICHE BIBLIOGRAPHIQUE -->
+  <section class="bg-blanc border-b border-light-outline-variant py-10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col gap-6">
+      <nav aria-label="Fil d'Ariane">
+        <ol class="flex items-center gap-2 text-light-outline font-body text-body-sm">
+          <li><a routerLink="/" class="hover:text-bleu-profond hover:underline">Accueil</a></li>
+          <li aria-hidden="true"><span class="material-symbols-outlined text-[16px]">chevron_right</span></li>
+          <li><a routerLink="/publications" class="hover:text-bleu-profond hover:underline">Publications</a></li>
+          <li aria-hidden="true"><span class="material-symbols-outlined text-[16px]">chevron_right</span></li>
+          <li aria-current="page" class="text-bleu-profond font-label text-label-sm">{{ publication.titre }}</li>
+        </ol>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Couverture -->
+        <div class="lg:col-span-4">
+          <div class="relative rounded-lg overflow-hidden border border-light-outline-variant shadow-md bg-bleu-profond">
+            <img [src]="publication.imageCouverture" [alt]="publication.titre"
+                 class="w-full h-80 object-cover opacity-80">
+            <div class="absolute inset-0 bg-gradient-to-t from-bleu-profond/95 via-bleu-profond/40 to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-blanc">
+              <span class="inline-block px-2.5 py-1 rounded bg-jaune-apres text-bleu-profond font-label text-label-sm mb-2">
+                {{ publication.format }} · {{ publication.taille }} · {{ publication.pages }} pages
+              </span>
+              <p class="font-title text-title-lg">{{ publication.titre }}</p>
+              <p class="font-body text-body-sm text-blanc/85 mt-1">APRES DIGITAL — Sébikotane</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Présentation & Informations bibliographiques -->
+        <div class="lg:col-span-8 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-vert-clair text-vert-fonce font-label text-label-md">
+              {{ publication.categorieLabel }}
+            </span>
+            <span class="px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant text-light-outline font-label text-label-sm">
+              Réf. {{ publication.reference }}
+            </span>
+          </div>
+
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-bleu-profond">
+            {{ publication.titre }}
+          </h1>
+
+          <p class="font-body text-body-lg text-light-on-surface text-pretty">
+            {{ publication.resume }}
+          </p>
+
+          <!-- Informations bibliographiques -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-md bg-light-surface border border-light-outline-variant">
+            <div>
+              <p class="font-label text-label-sm text-light-outline">Auteur</p>
+              <p class="font-title text-title-sm text-bleu-profond">{{ publication.auteur }}</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-light-outline">Date de publication</p>
+              <p class="font-title text-title-sm text-bleu-profond">{{ publication.dateLabel }}</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-light-outline">Format & Volume</p>
+              <p class="font-title text-title-sm text-bleu-profond tabular-nums">
+                {{ publication.format }} · {{ publication.pages }} pages
+              </p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-light-outline">Langue</p>
+              <p class="font-title text-title-sm text-bleu-profond">{{ publication.langue }}</p>
+            </div>
+          </div>
+
+          <!-- Mots-clés -->
+          <div *ngIf="publication.motsCles?.length" class="flex flex-wrap items-center gap-2">
+            <span class="font-label text-label-sm text-light-outline mr-1">Mots-clés :</span>
+            <span *ngFor="let kw of publication.motsCles"
+                  class="px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-vert-fonce">
+              {{ kw }}
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" (click)="downloadPdf()"
+                    class="inline-flex items-center gap-2 px-5 py-3 rounded bg-jaune-apres text-bleu-profond font-label text-label-lg shadow-sm">
+              <span class="material-symbols-outlined text-[20px]">download</span>
+              <span>Télécharger le PDF ({{ publication.taille }})</span>
+            </button>
+            <a href="#apercu"
+               class="inline-flex items-center gap-2 px-5 py-3 rounded border border-bleu-profond text-bleu-profond font-label text-label-lg">
+              Lire l'aperçu
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APERÇU DU DOCUMENT + PUBLICATIONS SIMILAIRES -->
+  <section id="apercu" class="py-12 bg-light-surface">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+      <div class="lg:col-span-8 bg-blanc rounded-lg border border-light-outline-variant p-8 shadow-sm flex flex-col gap-5">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-4">
+          <h2 class="font-headline text-headline-md text-bleu-profond">Aperçu du document</h2>
+          <span class="font-label text-label-sm text-light-outline tabular-nums">
+            Extrait · Pages 4 – 6 / {{ publication.pages }}
+          </span>
+        </div>
+
+        <div *ngIf="publication.apercuHtml"
+             class="flex flex-col gap-4 font-body text-body-md text-light-on-surface leading-relaxed apercu-content"
+             [innerHTML]="publication.apercuHtml"></div>
+
+        <div *ngIf="!publication.apercuHtml" class="font-body text-body-md text-light-on-surface">
+          {{ publication.resume }}
+        </div>
+      </div>
+
+      <!-- PUBLICATIONS SIMILAIRES -->
+      <aside *ngIf="publication.publicationsSimilaires?.length"
+             class="lg:col-span-4 flex flex-col gap-4">
+        <h2 class="font-title text-title-lg text-bleu-profond">Publications similaires</h2>
+
+        <a *ngFor="let s of publication.publicationsSimilaires"
+           [routerLink]="['/publications', s.id]"
+           class="bg-blanc p-4 rounded-md border border-light-outline-variant flex flex-col gap-1.5 hover:border-bleu-profond">
+          <span class="font-label text-label-sm text-vert-fonce">{{ s.categorieLabel }}</span>
+          <h3 class="font-title text-title-md text-bleu-profond">{{ s.titre }}</h3>
+          <p class="font-body text-body-sm text-light-outline">{{ s.auteur }} · PDF {{ s.taille }}</p>
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TOAST PDF -->
+  <div *ngIf="toastVisible"
+       class="fixed bottom-24 right-6 z-50 bg-bleu-profond text-blanc px-5 py-3.5 rounded-md shadow-lg border border-blanc/20 flex items-center gap-3">
+    <span class="material-symbols-outlined text-vert-apres">check_circle</span>
+    <span class="font-label text-label-md">{{ toastMessage }}</span>
+  </div>
+</div>
+
+<ng-template #notFound>
+  <div class="max-w-3xl mx-auto px-6 py-20 text-center">
+    <h2 class="font-headline text-headline-lg text-bleu-profond">Publication introuvable</h2>
+    <p class="mt-2 text-light-outline">Aucune publication ne correspond à « {{ publicationId }} ».</p>
+    <a routerLink="/publications"
+       class="inline-block mt-6 px-5 py-2.5 rounded bg-bleu-profond text-blanc font-label">
+      Voir toutes les publications
+    </a>
+  </div>
+</ng-template>

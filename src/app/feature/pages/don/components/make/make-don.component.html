@@ -1,0 +1,251 @@
+<!-- 1. HERO -->
+<section class="relative w-full min-h-[400px] flex items-center overflow-hidden bg-bleu-profond">
+  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTAReHKpnkSFQLl0Kd-DRH4ez6LebcwfRRWcVWi3epkp1WyktHUlCpajBUzylIzS9UyOCPJMtHOfXsbMVAoEY3JHx4Uh8nrkXI_obPSocATtURsw9wZWkweyo8uNRrlj0xNFqtyJxLOXejaNTwYSij0ysErVkihV3Knx7FO66Wg75SXqA5oWhgqT4toFpkuwmhhcTw2y3xfTyrKoajX7YGWtAHcpyP9AHCPj6jlpqYbfrW2dM_UPGf2FKPpDnSXnO_"
+       alt="Solidarité et engagement communautaire à Sébikotane"
+       class="absolute inset-0 w-full h-full object-cover">
+  <div class="absolute inset-0 bg-bleu-profond/85 md:bg-gradient-to-r md:from-bleu-profond/95 md:via-bleu-profond/85 md:to-bleu-profond/45"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 py-14 w-full flex flex-col gap-4">
+    <nav aria-label="Fil d'Ariane">
+      <ol class="flex items-center gap-2 text-blanc/80 font-body text-body-sm">
+        <li><a routerLink="/" class="hover:text-blanc">Accueil</a></li>
+        <li aria-hidden="true"><span class="material-symbols-outlined text-[16px]">chevron_right</span></li>
+        <li aria-current="page" class="text-jaune-apres font-label text-label-sm">Faire un don</li>
+      </ol>
+    </nav>
+    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-blanc max-w-3xl text-balance">
+      Votre contribution peut transformer des vies.
+    </h1>
+    <p class="font-title text-title-lg text-blanc/95 max-w-2xl">
+      Soutenez les initiatives qui contribuent au développement de Sébikotane.
+    </p>
+  </div>
+</section>
+
+<!-- 2. FORMULAIRE + TRANSPARENCE -->
+<section id="don-form" class="py-14 bg-light-surface">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+    <!-- Formulaire -->
+    <div class="lg:col-span-7 bg-blanc rounded-lg border border-light-outline-variant p-8 shadow-sm flex flex-col gap-6">
+
+      <!-- Confirmation -->
+      <div *ngIf="donResult" class="p-6 rounded-md bg-vert-clair border border-vert-apres flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-[28px] text-vert-fonce">verified</span>
+          <div>
+            <h3 class="font-title text-title-lg text-bleu-profond">Intention de don enregistrée</h3>
+            <p class="font-body text-body-sm text-vert-fonce">
+              Référence : <strong>{{ donResult.id }}</strong> · Montant : <strong>{{ formatMontant(donResult.montant) }} FCFA</strong>
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <span class="font-label text-label-sm text-bleu-profond">Statut :</span>
+          <span class="px-3 py-1 rounded-full bg-jaune-apres text-bleu-profond font-label text-label-sm">En attente</span>
+        </div>
+        <p class="font-body text-body-sm text-vert-fonce">
+          Aucun encaissement n'a été effectué. Un prestataire agréé vous contactera pour finaliser le paiement.
+        </p>
+        <button type="button" (click)="donResult = null; initForm()"
+                class="self-start mt-2 px-4 py-2 rounded border border-bleu-profond text-bleu-profond font-label text-label-md">
+          Nouveau don
+        </button>
+      </div>
+
+      <form *ngIf="!donResult" [formGroup]="donForm" (ngSubmit)="onValider()" class="flex flex-col gap-6">
+
+        <!-- 2. MONTANT -->
+        <div>
+          <h2 class="font-headline text-headline-lg text-bleu-profond">2. Choisir votre montant</h2>
+          <p class="font-body text-body-md text-light-outline mt-1">
+            Tous les montants sont exprimés en Francs CFA (FCFA).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <button *ngFor="let m of montants"
+                  type="button"
+                  (click)="selectMontant(m)"
+                  class="amt-btn py-3 px-4 rounded font-title text-title-sm tabular-nums"
+                  [class.border-2]="isSelectedMontant(m)"
+                  [class.border-bleu-profond]="isSelectedMontant(m)"
+                  [class.bg-bleu-profond]="isSelectedMontant(m)"
+                  [class.text-blanc]="isSelectedMontant(m)"
+                  [class.border]="!isSelectedMontant(m)"
+                  [class.border-light-outline-variant]="!isSelectedMontant(m)"
+                  [class.bg-light-surface]="!isSelectedMontant(m)"
+                  [class.text-bleu-profond]="!isSelectedMontant(m)">
+            {{ m.label }}
+          </button>
+          <button type="button"
+                  (click)="focusCustom(customInput)"
+                  class="amt-btn py-3 px-4 rounded border border-light-outline-variant bg-light-surface font-title text-title-sm text-bleu-profond">
+            Montant libre
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <label for="don-custom" class="font-label text-label-md text-bleu-profond whitespace-nowrap">
+            Montant choisi :
+          </label>
+          <div class="relative flex-1">
+            <input #customInput
+                   id="don-custom"
+                   type="number"
+                   min="500"
+                   [value]="donForm.get('montant')?.value"
+                   (input)="onMontantChange($any($event.target).value)"
+                   class="w-full pr-16 pl-4 py-2.5 rounded bg-light-surface border border-light-outline-variant font-title text-title-md text-bleu-profond tabular-nums focus:border-bleu-profond focus:outline-none"
+                   [class.border-light-error]="donForm.get('montant')?.invalid && donForm.get('montant')?.touched">
+            <span class="absolute right-4 top-1/2 -translate-y-1/2 font-label text-label-sm text-light-outline">FCFA</span>
+          </div>
+        </div>
+        <p *ngIf="donForm.get('montant')?.invalid && donForm.get('montant')?.touched"
+           class="font-body text-body-sm text-light-error -mt-3">
+          Le montant minimum est de 500 FCFA.
+        </p>
+
+        <!-- 3. AFFECTATION -->
+        <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+          <h3 class="font-title text-title-lg text-bleu-profond">3. Affectation du don</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <button *ngFor="let a of affectations"
+                    type="button"
+                    (click)="selectAffectation(a.value)"
+                    class="aff-btn py-2 px-3 rounded font-label text-label-md"
+                    [class.bg-bleu-profond]="isSelectedAffectation(a.value)"
+                    [class.text-blanc]="isSelectedAffectation(a.value)"
+                    [class.bg-light-surface]="!isSelectedAffectation(a.value)"
+                    [class.border]="!isSelectedAffectation(a.value)"
+                    [class.border-light-outline-variant]="!isSelectedAffectation(a.value)"
+                    [class.text-vert-fonce]="!isSelectedAffectation(a.value)">
+              {{ a.label }}
+            </button>
+          </div>
+          <label class="flex items-center gap-2.5 pt-1 cursor-pointer">
+            <input type="checkbox" formControlName="anonyme"
+                   class="rounded border-light-outline text-bleu-profond">
+            <span class="font-body text-body-sm text-light-on-surface">
+              Effectuer ce don de manière anonyme
+            </span>
+          </label>
+        </div>
+
+        <!-- 5. PAIEMENT -->
+        <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+          <h3 class="font-title text-title-lg text-bleu-profond">Moyen de paiement prévu</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button *ngFor="let p of paiements"
+                    type="button"
+                    (click)="selectPaiement(p.value)"
+                    class="pay-btn p-4 rounded-md flex flex-col items-center gap-1.5"
+                    [class.border-2]="isSelectedPaiement(p.value)"
+                    [class.border-bleu-profond]="isSelectedPaiement(p.value)"
+                    [class.border]="!isSelectedPaiement(p.value)"
+                    [class.border-light-outline-variant]="!isSelectedPaiement(p.value)"
+                    [class.bg-light-surface]="true">
+              <span class="material-symbols-outlined text-[24px] text-bleu-profond">{{ p.icone }}</span>
+              <span class="font-title text-title-sm text-bleu-profond">{{ p.label }}</span>
+            </button>
+          </div>
+
+          <div class="p-3.5 rounded bg-vert-clair border border-vert-apres/40 flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-vert-fonce shrink-0 mt-0.5">verified_user</span>
+            <p class="font-body text-body-sm text-vert-fonce text-pretty">
+              Aucune transaction réelle n'est exécutée ici : l'encaissement sera connecté ultérieurement à un prestataire agréé et au compte marchand officiel d'APRES.
+            </p>
+          </div>
+        </div>
+
+        <div *ngIf="error" class="p-3 rounded bg-light-error/10 text-light-error font-body text-body-sm">
+          {{ error }}
+        </div>
+
+        <button type="submit"
+                [disabled]="submitting"
+                class="w-full text-center py-3.5 rounded bg-jaune-apres text-bleu-profond font-label text-label-lg shadow-sm disabled:opacity-60">
+          {{ submitting ? 'Envoi en cours…' : 'Valider mon intention de don' }}
+        </button>
+      </form>
+    </div>
+
+    <!-- Colonne droite : 6. Transparence -->
+    <aside class="lg:col-span-5 flex flex-col gap-6">
+      <div class="bg-bleu-profond text-blanc p-7 rounded-lg shadow-sm flex flex-col gap-4">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-jaune-apres text-[28px]">fact_check</span>
+          <h2 class="font-headline text-headline-md text-blanc">Votre confiance mérite des comptes.</h2>
+        </div>
+        <p class="font-body text-body-md text-blanc/90 text-pretty">
+          Chaque contribution est tracée par la Trésorerie Générale d'APRES. Les justificatifs de dépenses et bilans financiers de chaque campagne sont publiés en accès libre.
+        </p>
+        <div class="flex flex-col gap-2.5 pt-2">
+          <a routerLink="/publications" class="p-3.5 rounded bg-blanc/10 border border-blanc/20 flex items-center justify-between hover:bg-blanc/15">
+            <span class="font-label text-label-md text-blanc">Rapport financier 2026 (PDF)</span>
+            <span class="material-symbols-outlined text-jaune-apres text-[20px]">arrow_forward</span>
+          </a>
+          <a routerLink="/publications" class="p-3.5 rounded bg-blanc/10 border border-blanc/20 flex items-center justify-between hover:bg-blanc/15">
+            <span class="font-label text-label-md text-blanc">Justificatifs des campagnes 2025</span>
+            <span class="material-symbols-outlined text-jaune-apres text-[20px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-blanc p-6 rounded-lg border border-light-outline-variant shadow-sm flex flex-col gap-3">
+        <h3 class="font-title text-title-md text-bleu-profond">Besoin d'un don matériel ou partenariat ?</h3>
+        <p class="font-body text-body-sm text-light-on-surface">
+          Kits scolaires, ordinateurs pour Xaran Lab ou matériel médical : contactez notre coordination au +221 77 209 95 38.
+        </p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- 4. CAMPAGNES DE FINANCEMENT -->
+<section class="py-14 bg-blanc border-t border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="mb-8">
+      <h2 class="font-headline text-headline-lg text-bleu-profond">Campagnes de financement en cours</h2>
+      <p class="font-body text-body-md text-light-outline mt-1">
+        Soutenez directement un projet prioritaire à Sébikotane.
+      </p>
+    </div>
+
+    <div *ngIf="campagnes.length === 0" class="text-center py-10 text-light-outline">
+      Chargement des campagnes…
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+      <article *ngFor="let c of campagnes"
+               class="bg-light-surface rounded-md border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full">
+        <div>
+          <img [src]="c.image" [alt]="c.titre" class="w-full h-44 object-cover">
+          <div class="p-5 flex flex-col gap-3">
+            <h3 class="font-title text-title-md text-bleu-profond">{{ c.titre }}</h3>
+            <div class="w-full h-2.5 rounded-full bg-light-outline-variant overflow-hidden">
+              <div class="h-full bg-vert-apres"
+                   [style.width.%]="c.pourcentage"></div>
+            </div>
+            <div class="flex items-center justify-between font-body text-body-sm">
+              <span class="font-title text-title-sm text-bleu-profond tabular-nums">
+                {{ formatMontant(c.montantCollecte) }} FCFA
+              </span>
+              <span class="text-light-outline tabular-nums">
+                Objectif : {{ formatMontant(c.objectif) }}
+              </span>
+            </div>
+            <p class="font-label text-label-sm text-vert-fonce tabular-nums">
+              {{ c.contributeurs }} contributeurs
+            </p>
+          </div>
+        </div>
+        <div class="p-5 pt-0">
+          <a href="#don-form"
+             class="block text-center py-2.5 rounded bg-bleu-profond text-blanc font-label text-label-md">
+            Soutenir ce projet
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

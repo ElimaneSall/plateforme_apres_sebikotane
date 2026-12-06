@@ -1,0 +1,122 @@
+<!-- action-list.component.html -->
+<!-- HERO -->
+<section class="bg-bleu-profond text-blanc py-14 border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col gap-4">
+    <nav aria-label="Fil d'Ariane">
+      <ol class="flex items-center gap-2 text-blanc/80 font-body text-body-sm">
+        <li><a routerLink="/" class="hover:text-blanc hover:underline">Accueil</a></li>
+        <li aria-hidden="true"><span class="material-symbols-outlined text-[16px]">chevron_right</span></li>
+        <li aria-current="page" class="text-jaune-apres font-label text-label-sm">Nos activités et réalisations</li>
+      </ol>
+    </nav>
+    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-blanc">Nos actions sur le terrain</h1>
+    <p class="font-title text-title-lg text-blanc/90 max-w-2xl">
+      Découvrez les initiatives, les réalisations et les engagements qui font vivre notre mouvement.
+    </p>
+  </div>
+</section>
+
+<!-- FILTRES ET RECHERCHE -->
+<section class="bg-blanc border-b border-light-outline-variant py-6">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col gap-5">
+
+    <!-- CHIPS DOMAINE -->
+    <div class="flex flex-wrap gap-2" role="tablist">
+      <button type="button"
+              (click)="setDomaine('all')"
+              class="act-chip px-3.5 py-1.5 rounded-full font-label text-label-md"
+              [class.bg-bleu-profond]="activeDomaine === 'all'"
+              [class.text-blanc]="activeDomaine === 'all'"
+              [class.bg-light-surface]="activeDomaine !== 'all'"
+              [class.text-vert-fonce]="activeDomaine !== 'all'"
+              [class.border]="activeDomaine !== 'all'"
+              [class.border-light-outline-variant]="activeDomaine !== 'all'">
+        Toutes les activités
+      </button>
+      <button *ngFor="let d of domaines"
+              type="button"
+              (click)="setDomaine(d.value)"
+              class="act-chip px-3.5 py-1.5 rounded-full font-label text-label-md"
+              [class.bg-bleu-profond]="activeDomaine === d.value"
+              [class.text-blanc]="activeDomaine === d.value"
+              [class.bg-light-surface]="activeDomaine !== d.value"
+              [class.text-vert-fonce]="activeDomaine !== d.value"
+              [class.border]="activeDomaine !== d.value"
+              [class.border-light-outline-variant]="activeDomaine !== d.value">
+        {{ d.label }}
+      </button>
+    </div>
+
+    <!-- SELECTS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <input type="search"
+             (input)="onSearch($any($event.target).value)"
+             placeholder="Rechercher une activité…"
+             class="w-full px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none">
+
+      <select (change)="onAnneeChange($any($event.target).value)"
+              class="w-full px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none">
+        <option value="all">Toutes les années</option>
+        <option *ngFor="let a of annees" [value]="a">{{ a }}</option>
+      </select>
+
+      <select (change)="onDomaineSelectChange($any($event.target).value)"
+              class="w-full px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none">
+        <option value="all">Tous les domaines</option>
+        <option *ngFor="let d of domaines" [value]="d.value">{{ d.label }}</option>
+      </select>
+
+      <select (change)="onTypeChange($any($event.target).value)"
+              class="w-full px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none">
+        <option value="all">Tous les types</option>
+        <option *ngFor="let t of types" [value]="t.value">{{ t.label }}</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<!-- GRILLE DES ACTIVITÉS -->
+<section class="py-14 bg-light-surface">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="flex items-center justify-between mb-6">
+      <p class="font-label text-label-md text-light-outline">
+        {{ actions.length }} activité<span *ngIf="actions.length > 1">s</span>
+      </p>
+    </div>
+
+    <div *ngIf="loading" class="text-center py-10 text-light-outline">Chargement…</div>
+
+    <div *ngIf="!loading && actions.length === 0" class="text-center py-10 text-light-outline">
+      Aucune activité ne correspond aux critères.
+    </div>
+
+    <div *ngIf="!loading && actions.length"
+         class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
+      <article *ngFor="let a of actions; trackBy: trackById"
+               class="bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+        <div>
+          <img [src]="a.image" [alt]="a.titre" class="w-full h-52 object-cover">
+          <div class="p-6 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">
+                {{ a.domaineLabel }}
+              </span>
+              <span class="font-label text-label-sm text-light-outline tabular-nums">{{ a.dateLabel }}</span>
+            </div>
+            <h2 class="font-title text-title-lg text-bleu-profond">{{ a.titre }}</h2>
+            <p class="font-body text-body-sm text-light-outline">Lieu : {{ a.lieu }}</p>
+            <p class="font-body text-body-md text-light-on-surface">{{ a.resume }}</p>
+            <p class="font-label text-label-sm text-light-success">Bénéficiaires : {{ a.beneficiaires }}</p>
+          </div>
+        </div>
+        <footer class="px-6 pb-6">
+          <a [routerLink]="['/actions', a.id]"
+             class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-jaune-apres text-bleu-profond font-label text-label-lg hover:brightness-95">
+            Voir le compte rendu
+          </a>
+        </footer>
+      </article>
+    </div>
+  </div>
+</section>

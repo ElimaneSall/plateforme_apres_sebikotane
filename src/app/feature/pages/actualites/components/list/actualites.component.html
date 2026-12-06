@@ -1,0 +1,136 @@
+<!-- actualites.component.html -->
+<!-- EN-TÊTE ÉDITORIAL -->
+<section class="bg-blanc border-b border-light-outline-variant py-10">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col gap-4">
+    <nav aria-label="Fil d'Ariane">
+      <ol class="flex items-center gap-2 text-light-outline font-body text-body-sm">
+        <li><a routerLink="/" class="hover:text-bleu-profond hover:underline">Accueil</a></li>
+        <li aria-hidden="true"><span class="material-symbols-outlined text-[16px]">chevron_right</span></li>
+        <li aria-current="page" class="text-bleu-profond font-label text-label-sm">Actualités et informations</li>
+      </ol>
+    </nav>
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-bleu-profond">Actualités et informations</h1>
+        <p class="font-body text-body-lg text-light-outline mt-1">
+          Le magazine éditorial d'APRES DIGITAL : récits de terrain, analyses et vie associative à Sébikotane.
+        </p>
+      </div>
+      <input type="search"
+             (input)="onSearch($any($event.target).value)"
+             placeholder="Rechercher un article…"
+             class="w-full md:w-72 px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none">
+    </div>
+
+    <!-- CATÉGORIES -->
+    <div class="flex flex-wrap gap-2 pt-2" role="tablist">
+      <button type="button" (click)="setCategorie('all')"
+              class="news-chip px-3.5 py-1.5 rounded-full font-label text-label-md"
+              [class.bg-bleu-profond]="activeCat === 'all'"
+              [class.text-blanc]="activeCat === 'all'"
+              [class.bg-light-surface]="activeCat !== 'all'"
+              [class.text-vert-fonce]="activeCat !== 'all'"
+              [class.border]="activeCat !== 'all'"
+              [class.border-light-outline-variant]="activeCat !== 'all'">
+        Tout
+      </button>
+      <button *ngFor="let c of categories"
+              type="button" (click)="setCategorie(c.value)"
+              class="news-chip px-3.5 py-1.5 rounded-full font-label text-label-md"
+              [class.bg-bleu-profond]="activeCat === c.value"
+              [class.text-blanc]="activeCat === c.value"
+              [class.bg-light-surface]="activeCat !== c.value"
+              [class.text-vert-fonce]="activeCat !== c.value"
+              [class.border]="activeCat !== c.value"
+              [class.border-light-outline-variant]="activeCat !== c.value">
+        {{ c.label }}
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 1. ACTUALITÉ PRINCIPALE -->
+<section *ngIf="une" class="py-12 bg-light-surface">
+  <div class="max-w-7xl mx-auto px-6">
+    <article class="bg-blanc rounded-lg border border-light-outline-variant overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <img [src]="une.image" [alt]="une.titre" class="w-full h-80 lg:h-full object-cover">
+      </div>
+      <div class="lg:col-span-5 p-8 flex flex-col justify-between gap-6">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-full bg-jaune-apres text-bleu-profond font-label text-label-md">À la une</span>
+            <span class="font-label text-label-sm text-light-outline">{{ une.dateLabel }}</span>
+          </div>
+          <h2 class="font-headline text-headline-lg text-bleu-profond">{{ une.titre }}</h2>
+          <p class="font-body text-body-md text-light-on-surface">{{ une.resume }}</p>
+        </div>
+        <div>
+          <a [routerLink]="['/actualites', une.id]"
+             class="inline-flex items-center gap-2 px-5 py-3 rounded bg-bleu-profond text-blanc font-label text-label-lg hover:opacity-90">
+            Lire l'article
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 2. DERNIÈRES ACTUALITÉS + ARCHIVES -->
+<section class="pb-16 bg-light-surface">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+    <div class="lg:col-span-9">
+      <h2 class="font-headline text-headline-md text-bleu-profond mb-6">Dernières actualités</h2>
+
+      <div *ngIf="loading" class="text-center py-10 text-light-outline">Chargement…</div>
+      <div *ngIf="!loading && articles.length === 0" class="text-center py-10 text-light-outline">
+        Aucun article ne correspond aux critères.
+      </div>
+
+      <div *ngIf="!loading && articles.length"
+           class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        <article *ngFor="let a of articles; trackBy: trackById"
+                 class="bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full">
+          <div>
+            <img [src]="a.image" [alt]="a.titre" class="w-full h-44 object-cover">
+            <div class="p-5 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm">
+                  {{ a.categorieLabel }}
+                </span>
+                <span class="font-body text-body-sm text-light-outline">{{ a.dateLabel }}</span>
+              </div>
+              <h3 class="font-title text-title-md text-bleu-profond">{{ a.titre }}</h3>
+              <p class="font-body text-body-sm text-light-on-surface">{{ a.resume }}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <a [routerLink]="['/actualites', a.id]"
+               class="font-label text-label-md text-bleu-profond hover:underline">Lire l'article</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- ARCHIVES -->
+    <aside class="lg:col-span-3 flex flex-col gap-6">
+      <div class="bg-blanc rounded-md border border-light-outline-variant p-6 flex flex-col gap-4">
+        <h2 class="font-title text-title-lg text-bleu-profond">Archives</h2>
+        <select (change)="onArchiveChange($any($event.target).value)"
+                class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant text-body-md focus:outline-none">
+          <option value="all">Tous les mois (2024–2026)</option>
+          <option *ngFor="let o of archivesOptions" [value]="o.value">{{ o.label }}</option>
+        </select>
+        <ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface border-t border-light-outline-variant pt-4">
+          <li *ngFor="let a of archives" class="flex justify-between">
+            <span>{{ a.annee }}</span>
+            <span class="text-light-outline">{{ a.count }} articles</span>
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>

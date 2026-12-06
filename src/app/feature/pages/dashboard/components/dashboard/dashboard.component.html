@@ -1,0 +1,1051 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Back-Office Administrateur — APRES DIGITAL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cde8106ee75b8b58===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'jaune-apres': '#FFF708',
+        'vert-apres': '#41DF06',
+        'bleu-profond': '#17324D',
+        'vert-fonce': '#202923',
+        'blanc-casse': '#F7F8F2',
+        'vert-clair': '#E9F4E5',
+        'blanc': '#FFFFFF',
+        'light-primary': '#17324D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E9F1FF',
+        'light-on-primary-container': '#17324D',
+        'light-secondary': '#41DF06',
+        'light-on-secondary': '#151E18',
+        'light-secondary-container': '#E9F4E5',
+        'light-on-secondary-container': '#202923',
+        'light-accent': '#FFF708',
+        'light-on-accent': '#17324D',
+        'light-surface': '#F7F8F2',
+        'light-on-surface': '#202923',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-container': '#202923',
+        'light-surface-variant': '#E9F4E5',
+        'light-on-surface-variant': '#29332C',
+        'light-outline': '#576159',
+        'light-outline-variant': '#DBE5DC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-success': '#1B6D00',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#FFF708',
+        'light-on-warning': '#1E1C00',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Montserrat"', 'sans-serif'],
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Montserrat:wght@600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- SIDEBAR SAAS INSTITUTIONNEL -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-bleu-profond text-light-on-primary flex flex-col border-r border-light-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Brand Header -->
+      <div class="px-gutter-lg py-gutter-md border-b border-light-on-primary/15 flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLjbj7ylaLt_YAJ6igbVu4BjSloj_iKDs4nOgzbzItsP40f7EtFRZWl_JGuxZv-i78oyn6rIk_74u6v2UrV0DEzDpMxWJY1EPdBRkiKgOHJV9PeoYK-uKL9ryLi5Ar3GUYLtEN1l9V31lmvsD6P0hGgvVSdKO4U0oH0yz1KVayM4T2VZoFgn6VTDoel-fpuiD1p-IYSPAt9WjKivjfA7KEzydbC2_3MZvbOIDwaHDbAwngma87e05QUa_K" alt="Logo APRES" class="w-9 h-9 object-contain rounded-sm bg-blanc p-1 shrink-0" data-stitch-original-src="57144040d815885f===../../uploads/chatgpt-image-nov-29-2026-11_13_14-pm-3ea2e1.png">
+        <div class="min-w-0">
+          <div class="font-headline text-title-sm text-light-on-primary leading-tight" data-design-text-token="title-sm">APRES ADMIN</div>
+          <div class="font-body text-body-sm text-light-on-primary/70" data-design-text-token="body-sm">Console de gestion</div>
+        </div>
+      </div>
+
+      <!-- Sidebar Navigation (20 items) -->
+      <nav aria-label="Navigation Back-Office" class="flex-1 px-gutter-sm py-gutter-md flex flex-col gap-gutter-md overflow-y-auto">
+        <div>
+          <div class="px-gutter-sm pb-gutter-xs font-label text-label-md text-light-on-primary/60 uppercase" data-design-text-token="label-md">Pilotage</div>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li>
+              <button type="button" data-nav-target="dashboard" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-DEFAULT bg-jaune-apres text-bleu-profond font-label text-label-lg text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]">dashboard</span>
+                <span data-design-text-token="label-lg">Tableau de bord</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-target="rapports" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-DEFAULT text-light-on-primary/85 hover:bg-light-on-primary/10 font-body text-body-md text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]">analytics</span>
+                <span data-design-text-token="body-md">Rapports</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="px-gutter-sm pb-gutter-xs font-label text-label-md text-light-on-primary/60 uppercase" data-design-text-token="label-md">Communauté</div>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li>
+              <button type="button" data-nav-target="membres" class="nav-item w-full flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded-DEFAULT text-light-on-primary/85 hover:bg-light-on-primary/10 font-body text-body-md text-left transition-colors duration-state-change">
+                <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]">group</span><span data-design-text-token="body-md">Membres</span></span>
+                <span class="px-2 py-0.5 rounded-full bg-light-on-primary/15 font-label text-label-md tabular-nums" data-design-text-token="label-md">1 284</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-target="membres" class="nav-item w-full flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded-DEFAULT text-light-on-primary/85 hover:bg-light-on-primary/10 font-body text-body-md text-left transition-colors duration-state-change">
+                <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]">person_add</span><span data-design-text-token="body-md">Adhésions</span></span>
+                <span class="px-2 py-0.5 rounded-full bg-jaune-apres text-bleu-profond font-label text-label-md tabular-nums" data-design-text-token="label-md">18</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-target="membres" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-DEFAULT text-light-on-primary/85 hover:bg-light-on-primary/10 font-body text-body-md text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]">volunteer_activism</span>
+                <span data-design-text-token="body-md">Bénévoles</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-target="membres" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-DEFAULT text-light-on-primary/85 hover:bg-light-on-primary/10 font-body text-body-md text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]">workspaces</span>
+                <span data-design-text-token="body-md">Commissions</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="px-gutter-sm pb-gutter-xs font-label text-label-md text-light-on-primary/60 uppercase" data-design-text-token="label-md">Programmes &amp; Contenus</div>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li>
+              <button type="button" data-nav-target="contenus" data-content-tab="activites" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-DEFAULT text-light-on-primary/85 hover:bg-light-on-primary/10 font-body text-body-md text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]">task_alt</span>
+                <span data-design-text-token="body-md">Activités</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-target="contenus" data-content-tab="projets" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-DEFAULT text-light-on-primary/85 hover:bg-light-on-primary/10 font-body text-body-md text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]">folder_open</span>
+                <span data-design-text-token="body-md">Projets</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-target="contenus" data-content-tab="evenements" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-DEFAULT text-light-on-primary/85 hover:bg-light-on-primary/10 font-body text-body-md text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]">event</span>
+                <span data-design-text-token="body-md">Événements</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-target="contenus" data-content-tab="evenements" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-DEFAULT text-light-on-primary/85 hover:bg-light-on-primary/10 font-body text-body-md text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]">how_to_reg</span>
+                <span data-design-text-token="body-md">Inscriptions</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-target="contenus" data-content-tab="actualites" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-DEFAULT text-light-on-primary/85 hover:bg-light-on-primary/10 font-body text-body-md text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]">newspaper</span>
+                <span data-design-text-token="body-md">Actualités</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-target="contenus" data-content-tab="publications" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-DEFAULT text-light-on-primary/85 hover:bg-light-on-primary/10 font-body text-body-md text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]">menu_book</span>
+                <span data-design-text-token="body-md">Publications</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-target="contenus" data-content-tab="galerie" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-DEFAULT text-light-on-primary/85 hover:bg-light-on-primary/10 font-body text-body-md text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]">photo_library</span>
+                <span data-design-text-token="body-md">Galerie</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-target="contenus" data-content-tab="partenaires" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-DEFAULT text-light-on-primary/85 hover:bg-light-on-primary/10 font-body text-body-md text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]">handshake</span>
+                <span data-design-text-token="body-md">Partenaires</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="px-gutter-sm pb-gutter-xs font-label text-label-md text-light-on-primary/60 uppercase" data-design-text-token="label-md">Finances &amp; Relations</div>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li>
+              <button type="button" data-nav-target="finances" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-DEFAULT text-light-on-primary/85 hover:bg-light-on-primary/10 font-body text-body-md text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]">payments</span>
+                <span data-design-text-token="body-md">Dons</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-target="citoyens" class="nav-item w-full flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded-DEFAULT text-light-on-primary/85 hover:bg-light-on-primary/10 font-body text-body-md text-left transition-colors duration-state-change">
+                <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]">forum</span><span data-design-text-token="body-md">Suggestions citoyennes</span></span>
+                <span class="px-2 py-0.5 rounded-full bg-vert-apres text-vert-fonce font-label text-label-md tabular-nums" data-design-text-token="label-md">9</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-target="citoyens" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-DEFAULT text-light-on-primary/85 hover:bg-light-on-primary/10 font-body text-body-md text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+                <span data-design-text-token="body-md">Rendez-vous</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-target="citoyens" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-DEFAULT text-light-on-primary/85 hover:bg-light-on-primary/10 font-body text-body-md text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]">mail</span>
+                <span data-design-text-token="body-md">Newsletter</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="px-gutter-sm pb-gutter-xs font-label text-label-md text-light-on-primary/60 uppercase" data-design-text-token="label-md">Administration</div>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li>
+              <button type="button" data-nav-target="securite" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-DEFAULT text-light-on-primary/85 hover:bg-light-on-primary/10 font-body text-body-md text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+                <span data-design-text-token="body-md">Utilisateurs et rôles</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-target="securite" class="nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-DEFAULT text-light-on-primary/85 hover:bg-light-on-primary/10 font-body text-body-md text-left transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]">settings</span>
+                <span data-design-text-token="body-md">Paramètres</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Active Admin Profile -->
+      <div class="p-gutter-md border-t border-light-on-primary/15 flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBO7kPPG0u-TjgUfvj48eTqoc8c1xHSa_L8sG1encwqFdosPKBWqqH7tH7h1vkpQduW45lrM8QJOwY2q3RaaOetmE1MfOqZBuEc2SR7-CiRSOE9kAS5EfdT2OZOrpeyaE1k82DHlLXm5eDgNgeo0aU92OLeqPdcrtTyuo2UGeq0D9sX5UxtyNK5uVbbEmGxDKDLnTOGstPotxTzFqVVN6JXbhSZ-myLhRAFyGx9cYScxdJ00fhRrxGgTU" alt="Mamadou Diop" class="w-9 h-9 rounded-full object-cover shrink-0" data-stitch-original-src="7b2a6602ad332ae0===../../images/avatar_president.jpg">
+        <div class="min-w-0 flex-1">
+          <div class="font-label text-label-lg text-light-on-primary truncate" data-design-text-token="label-lg">Mamadou Diop</div>
+          <div class="font-body text-body-sm text-light-on-primary/70" data-design-text-token="body-sm">Super administrateur · 2FA actif</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- TOP BAR STICKY -->
+      <header class="sticky top-0 z-20 bg-light-surface-container border-b border-light-outline-variant px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <h1 id="page-title" class="font-headline text-headline-md text-bleu-profond shrink-0" data-design-text-token="headline-md">Tableau de bord</h1>
+          <span class="px-2.5 py-1 rounded-full bg-vert-clair text-light-success font-label text-label-md shrink-0" data-design-text-token="label-md">Session 2FA</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- Global Search -->
+          <div class="relative w-56">
+            <span class="material-symbols-outlined text-[18px] text-light-outline absolute left-3 top-1/2 -translate-y-1/2">search</span>
+            <input type="search" placeholder="Rechercher..." class="w-full pl-9 pr-3 py-1.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus-visible:ring-2 focus-visible:ring-bleu-profond focus:border-bleu-profond">
+          </div>
+
+          <!-- Role Switcher Indicator -->
+          <div class="px-3 py-1.5 rounded-DEFAULT bg-light-surface border border-light-outline-variant flex items-center gap-gutter-xs shrink-0">
+            <span class="material-symbols-outlined text-[18px] text-bleu-profond">verified_user</span>
+            <span class="font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Accès complet</span>
+          </div>
+
+          <!-- Notifications Bell -->
+          <button id="notif-toggle-btn" type="button" class="relative p-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container hover:bg-light-surface text-bleu-profond transition-colors duration-state-change shrink-0" aria-label="Centre de notifications">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-light-error text-light-on-error font-label text-label-md flex items-center justify-center tabular-nums" data-design-text-token="label-md">7</span>
+          </button>
+
+          <!-- Quick Action -->
+          <button id="open-editor-btn" type="button" class="px-gutter-md py-2 rounded-DEFAULT bg-jaune-apres text-bleu-profond font-label text-label-lg flex items-center gap-gutter-xs hover:opacity-90 transition-opacity duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            <span data-design-text-token="label-lg">Publier</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- SECTION TABS BAR (Quick access across core back-office modules) -->
+      <div class="bg-light-surface-container border-b border-light-outline-variant px-gutter-xl py-gutter-sm flex items-center gap-gutter-sm">
+        <button type="button" data-tab-btn="dashboard" class="tab-pill px-gutter-md py-1.5 rounded-full bg-bleu-profond text-light-on-primary font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Vue d&#39;ensemble</button>
+        <button type="button" data-tab-btn="membres" class="tab-pill px-gutter-md py-1.5 rounded-full bg-light-surface text-light-on-surface hover:bg-vert-clair font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Membres &amp; Adhésions</button>
+        <button type="button" data-tab-btn="contenus" class="tab-pill px-gutter-md py-1.5 rounded-full bg-light-surface text-light-on-surface hover:bg-vert-clair font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Contenus &amp; Workflow</button>
+        <button type="button" data-tab-btn="finances" class="tab-pill px-gutter-md py-1.5 rounded-full bg-light-surface text-light-on-surface hover:bg-vert-clair font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Dons &amp; Finances</button>
+        <button type="button" data-tab-btn="securite" class="tab-pill px-gutter-md py-1.5 rounded-full bg-light-surface text-light-on-surface hover:bg-vert-clair font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Utilisateurs, Rôles &amp; Sécurité</button>
+      </div>
+
+      <!-- CONTENT AREA -->
+      <main class="flex-1 p-gutter-xl pb-24 flex flex-col gap-gutter-xl">
+        <!-- TAB 1: DASHBOARD OVERVIEW -->
+        <section id="panel-dashboard" class="tab-panel flex flex-col gap-gutter-xl">
+          <!-- 9 KPIs Grid -->
+          <div class="grid grid-cols-3 gap-gutter-md items-stretch">
+            <div class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div>
+                <div class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Nombre de membres</div>
+                <div class="font-headline text-headline-md text-bleu-profond tabular-nums" data-design-text-token="headline-md">1 284</div>
+                <div class="font-body text-body-sm text-light-success tabular-nums" data-design-text-token="body-sm">+42 ce mois</div>
+              </div>
+              <div class="w-10 h-10 rounded-DEFAULT bg-vert-clair text-bleu-profond flex items-center justify-center"><span class="material-symbols-outlined">group</span></div>
+            </div>
+
+            <div class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div>
+                <div class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Nouvelles demandes d&#39;adhésion</div>
+                <div class="font-headline text-headline-md text-bleu-profond tabular-nums" data-design-text-token="headline-md">18</div>
+                <div class="font-body text-body-sm text-bleu-profond" data-design-text-token="body-sm">En attente de validation</div>
+              </div>
+              <div class="w-10 h-10 rounded-DEFAULT bg-jaune-apres text-bleu-profond flex items-center justify-center"><span class="material-symbols-outlined">person_add</span></div>
+            </div>
+
+            <div class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div>
+                <div class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Bénévoles actifs</div>
+                <div class="font-headline text-headline-md text-bleu-profond tabular-nums" data-design-text-token="headline-md">246</div>
+                <div class="font-body text-body-sm text-light-success tabular-nums" data-design-text-token="body-sm">8 commissions actives</div>
+              </div>
+              <div class="w-10 h-10 rounded-DEFAULT bg-vert-clair text-bleu-profond flex items-center justify-center"><span class="material-symbols-outlined">volunteer_activism</span></div>
+            </div>
+
+            <div class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div>
+                <div class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Activités réalisées</div>
+                <div class="font-headline text-headline-md text-bleu-profond tabular-nums" data-design-text-token="headline-md">64</div>
+                <div class="font-body text-body-sm text-light-outline tabular-nums" data-design-text-token="body-sm">Depuis janvier 2026</div>
+              </div>
+              <div class="w-10 h-10 rounded-DEFAULT bg-light-primary-container text-bleu-profond flex items-center justify-center"><span class="material-symbols-outlined">task_alt</span></div>
+            </div>
+
+            <div class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div>
+                <div class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Événements à venir</div>
+                <div class="font-headline text-headline-md text-bleu-profond tabular-nums" data-design-text-token="headline-md">7</div>
+                <div class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Prochain : 5 déc. 2026</div>
+              </div>
+              <div class="w-10 h-10 rounded-DEFAULT bg-light-primary-container text-bleu-profond flex items-center justify-center"><span class="material-symbols-outlined">event</span></div>
+            </div>
+
+            <div class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div>
+                <div class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Inscriptions événements</div>
+                <div class="font-headline text-headline-md text-bleu-profond tabular-nums" data-design-text-token="headline-md">312</div>
+                <div class="font-body text-body-sm text-light-success tabular-nums" data-design-text-token="body-sm">+64 cette semaine</div>
+              </div>
+              <div class="w-10 h-10 rounded-DEFAULT bg-vert-clair text-bleu-profond flex items-center justify-center"><span class="material-symbols-outlined">how_to_reg</span></div>
+            </div>
+
+            <div class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div>
+                <div class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Projets en cours</div>
+                <div class="font-headline text-headline-md text-bleu-profond tabular-nums" data-design-text-token="headline-md">11</div>
+                <div class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Dont Xaran Lab Phase II</div>
+              </div>
+              <div class="w-10 h-10 rounded-DEFAULT bg-light-primary-container text-bleu-profond flex items-center justify-center"><span class="material-symbols-outlined">folder_open</span></div>
+            </div>
+
+            <div class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div>
+                <div class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Dons collectés</div>
+                <div class="font-headline text-headline-md text-bleu-profond tabular-nums" data-design-text-token="headline-md">4 850 000 FCFA</div>
+                <div class="font-body text-body-sm text-light-success tabular-nums" data-design-text-token="body-sm">+18 % vs trimestre préc.</div>
+              </div>
+              <div class="w-10 h-10 rounded-DEFAULT bg-vert-clair text-light-success flex items-center justify-center"><span class="material-symbols-outlined">payments</span></div>
+            </div>
+
+            <div class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div>
+                <div class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Suggestions citoyennes reçues</div>
+                <div class="font-headline text-headline-md text-bleu-profond tabular-nums" data-design-text-token="headline-md">43</div>
+                <div class="font-body text-body-sm text-bleu-profond tabular-nums" data-design-text-token="body-sm">9 nouvelles à traiter</div>
+              </div>
+              <div class="w-10 h-10 rounded-DEFAULT bg-jaune-apres text-bleu-profond flex items-center justify-center"><span class="material-symbols-outlined">forum</span></div>
+            </div>
+          </div>
+
+          <!-- Charts & Period Selector (Mois / Trimestre / Année) -->
+          <div class="grid grid-cols-12 gap-gutter-lg items-stretch">
+            <div class="col-span-8 bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div>
+                  <h2 class="font-title text-title-md text-bleu-profond" data-design-text-token="title-md">Évolution des adhésions et dons</h2>
+                  <p id="chart-subtitle" class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Données consolidées — Période mensuelle 2026</p>
+                </div>
+                <div class="flex items-center gap-gutter-xs bg-light-surface p-1 rounded-DEFAULT border border-light-outline-variant">
+                  <button type="button" data-period="mois" class="period-btn px-3 py-1 rounded-sm bg-bleu-profond text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Mois</button>
+                  <button type="button" data-period="trimestre" class="period-btn px-3 py-1 rounded-sm text-light-on-surface hover:bg-vert-clair font-label text-label-md" data-design-text-token="label-md">Trimestre</button>
+                  <button type="button" data-period="annee" class="period-btn px-3 py-1 rounded-sm text-light-on-surface hover:bg-vert-clair font-label text-label-md" data-design-text-token="label-md">Année</button>
+                </div>
+              </div>
+
+              <!-- Bar Chart -->
+              <div id="analytics-bars" class="grid grid-cols-6 gap-gutter-md items-end h-52 pt-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <div class="w-full flex items-end justify-center gap-1 h-40">
+                    <div class="w-5 bg-bleu-profond rounded-t-sm" style="height: 55%"></div>
+                    <div class="w-5 bg-vert-apres rounded-t-sm" style="height: 45%"></div>
+                  </div>
+                  <span class="font-body text-body-sm text-light-outline tabular-nums" data-design-text-token="body-sm">Juin</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <div class="w-full flex items-end justify-center gap-1 h-40">
+                    <div class="w-5 bg-bleu-profond rounded-t-sm" style="height: 68%"></div>
+                    <div class="w-5 bg-vert-apres rounded-t-sm" style="height: 52%"></div>
+                  </div>
+                  <span class="font-body text-body-sm text-light-outline tabular-nums" data-design-text-token="body-sm">Juil.</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <div class="w-full flex items-end justify-center gap-1 h-40">
+                    <div class="w-5 bg-bleu-profond rounded-t-sm" style="height: 62%"></div>
+                    <div class="w-5 bg-vert-apres rounded-t-sm" style="height: 60%"></div>
+                  </div>
+                  <span class="font-body text-body-sm text-light-outline tabular-nums" data-design-text-token="body-sm">Août</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <div class="w-full flex items-end justify-center gap-1 h-40">
+                    <div class="w-5 bg-bleu-profond rounded-t-sm" style="height: 78%"></div>
+                    <div class="w-5 bg-vert-apres rounded-t-sm" style="height: 70%"></div>
+                  </div>
+                  <span class="font-body text-body-sm text-light-outline tabular-nums" data-design-text-token="body-sm">Sept.</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <div class="w-full flex items-end justify-center gap-1 h-40">
+                    <div class="w-5 bg-bleu-profond rounded-t-sm" style="height: 85%"></div>
+                    <div class="w-5 bg-vert-apres rounded-t-sm" style="height: 74%"></div>
+                  </div>
+                  <span class="font-body text-body-sm text-light-outline tabular-nums" data-design-text-token="body-sm">Oct.</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <div class="w-full flex items-end justify-center gap-1 h-40">
+                    <div class="w-5 bg-bleu-profond rounded-t-sm" style="height: 94%"></div>
+                    <div class="w-5 bg-jaune-apres rounded-t-sm" style="height: 88%"></div>
+                  </div>
+                  <span class="font-label text-label-md text-bleu-profond tabular-nums" data-design-text-token="label-md">Nov.</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-gutter-lg">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-3 h-3 rounded-sm bg-bleu-profond inline-block"></span>
+                  <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Nouvelles adhésions</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-3 h-3 rounded-sm bg-vert-apres inline-block"></span>
+                  <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Collecte de dons (k FCFA)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Circuit de validation rapide -->
+            <div class="col-span-4 bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 class="font-title text-title-md text-bleu-profond" data-design-text-token="title-md">À valider en priorité</h2>
+                <span class="px-2 py-0.5 rounded-full bg-jaune-apres text-bleu-profond font-label text-label-md tabular-nums" data-design-text-token="label-md">4</span>
+              </div>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="p-gutter-sm rounded-DEFAULT bg-light-surface border border-light-outline-variant flex items-start justify-between gap-gutter-sm">
+                  <div class="min-w-0">
+                    <div class="font-label text-label-lg text-bleu-profond" data-design-text-token="label-lg">Reboisement</div>
+                    <div class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Actualité · Soumis par A. Ndiaye</div>
+                  </div>
+                  <button type="button" data-quick-validate class="px-2.5 py-1 rounded-DEFAULT bg-vert-clair text-light-success font-label text-label-md shrink-0" data-design-text-token="label-md">Valider</button>
+                </div>
+                <div class="p-gutter-sm rounded-DEFAULT bg-light-surface border border-light-outline-variant flex items-start justify-between gap-gutter-sm">
+                  <div class="min-w-0">
+                    <div class="font-label text-label-lg text-bleu-profond" data-design-text-token="label-lg">Cohorte Xaran Lab #4</div>
+                    <div class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Événement · Soumis par M. Fall</div>
+                  </div>
+                  <button type="button" data-quick-validate class="px-2.5 py-1 rounded-DEFAULT bg-vert-clair text-light-success font-label text-label-md shrink-0" data-design-text-token="label-md">Valider</button>
+                </div>
+                <div class="p-gutter-sm rounded-DEFAULT bg-light-surface border border-light-outline-variant flex items-start justify-between gap-gutter-sm">
+                  <div class="min-w-0">
+                    <div class="font-label text-label-lg text-bleu-profond" data-design-text-token="label-lg">Rapport Eau &amp; Santé</div>
+                    <div class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Publication · Soumis par F. Sarr</div>
+                  </div>
+                  <button type="button" data-quick-validate class="px-2.5 py-1 rounded-DEFAULT bg-vert-clair text-light-success font-label text-label-md shrink-0" data-design-text-token="label-md">Valider</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: GESTION DES MEMBRES -->
+        <section id="panel-membres" class="tab-panel hidden flex flex-col gap-gutter-lg">
+          <div class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md flex-wrap">
+              <div>
+                <h2 class="font-title text-title-lg text-bleu-profond" data-design-text-token="title-lg">Annuaire des membres et adhésions</h2>
+                <p class="font-body text-body-md text-light-outline" data-design-text-token="body-md">Recherchez, filtrez, modifiez ou exportez les fiches membres d&#39;APRES.</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button id="export-csv-btn" type="button" class="px-gutter-md py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container text-bleu-profond font-label text-label-lg flex items-center gap-gutter-xs hover:bg-light-surface">
+                  <span class="material-symbols-outlined text-[18px]">download</span>
+                  <span data-design-text-token="label-lg">Exporter Excel/CSV</span>
+                </button>
+                <button id="add-member-btn" type="button" class="px-gutter-md py-2 rounded-DEFAULT bg-jaune-apres text-bleu-profond font-label text-label-lg flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-[18px]">person_add</span>
+                  <span data-design-text-token="label-lg">Ajouter un membre</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="grid grid-cols-12 gap-gutter-sm">
+              <div class="col-span-5">
+                <input id="member-search" type="search" placeholder="Rechercher par nom, email ou téléphone..." class="w-full px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface font-body text-body-md">
+              </div>
+              <div class="col-span-4">
+                <select id="member-commission-filter" class="w-full px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface font-body text-body-md">
+                  <option value>Toutes les commissions</option>
+                  <option value="Éducation &amp; Formation">Éducation &amp; Formation</option>
+                  <option value="Numérique &amp; Xaran Lab">Numérique &amp; Xaran Lab</option>
+                  <option value="Santé &amp; Solidarité">Santé &amp; Solidarité</option>
+                  <option value="Environnement">Environnement</option>
+                </select>
+              </div>
+              <div class="col-span-3">
+                <select id="member-status-filter" class="w-full px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface font-body text-body-md">
+                  <option value>Tous les statuts</option>
+                  <option value="Actif">Actif</option>
+                  <option value="En attente">En attente</option>
+                  <option value="Désactivé">Désactivé</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Members Table -->
+            <div class="overflow-x-auto border border-light-outline-variant rounded-DEFAULT">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-gutter-md py-3 font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Membre</th>
+                    <th class="px-gutter-md py-3 font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Téléphone</th>
+                    <th class="px-gutter-md py-3 font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Email</th>
+                    <th class="px-gutter-md py-3 font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Quartier</th>
+                    <th class="px-gutter-md py-3 font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Date d&#39;adhésion</th>
+                    <th class="px-gutter-md py-3 font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Commission</th>
+                    <th class="px-gutter-md py-3 font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Statut</th>
+                    <th class="px-gutter-md py-3 font-label text-label-md text-bleu-profond text-right" data-design-text-token="label-md">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="members-tbody" class="divide-y divide-light-outline-variant bg-light-surface-container">
+                  <tr data-commission="Numérique &amp; Xaran Lab" data-status="Actif">
+                    <td class="px-gutter-md py-3">
+                      <div class="flex items-center gap-gutter-sm">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAHzY5HgKUlBlPrGeLgAvzac4WGfxusk9IMKVmReBqRwdcIeL8H4Shz3u95-06o3KGnwkzh9tQ-AZO_DPfcT68cjWm4OVWwRt5S_bI5VqVVVDrjfnAOc5jhKnSQemKQh2ilvfmQOUv0gzaBaPyM46O2X1KOnLamjU_Px6A9EsAvDIAzcucMr87k3USaIsz9gH4cavXh3Habz-zcfRt_GugZjeC9qy6FTgtk3LUhc79Clrp7FfGtt9o" alt="Aminata Ndiaye" class="w-8 h-8 rounded-full object-cover shrink-0" data-stitch-original-src="23e40ea2168cff0e===../../images/avatar_aminata.jpg">
+                        <span class="font-label text-label-lg text-bleu-profond" data-design-text-token="label-lg">Aminata Ndiaye</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3 font-body text-body-md tabular-nums" data-design-text-token="body-md">+221 77 412 88 19</td>
+                    <td class="px-gutter-md py-3 font-body text-body-md" data-design-text-token="body-md">aminata.ndiaye@apres.sn</td>
+                    <td class="px-gutter-md py-3 font-body text-body-md" data-design-text-token="body-md">Tadjabone</td>
+                    <td class="px-gutter-md py-3 font-body text-body-md tabular-nums" data-design-text-token="body-md">14/02/2026</td>
+                    <td class="px-gutter-md py-3 font-body text-body-md" data-design-text-token="body-md">Numérique &amp; Xaran Lab</td>
+                    <td class="px-gutter-md py-3"><span class="status-badge px-2.5 py-0.5 rounded-full bg-vert-clair text-light-success font-label text-label-md" data-design-text-token="label-md">Actif</span></td>
+                    <td class="px-gutter-md py-3 text-right">
+                      <div class="inline-flex items-center gap-1">
+                        <button type="button" data-action="profile" data-name="Aminata Ndiaye" class="p-1.5 rounded-sm hover:bg-light-surface text-bleu-profond" title="Consulter le profil"><span class="material-symbols-outlined text-[18px]">visibility</span></button>
+                        <button type="button" data-action="edit" data-name="Aminata Ndiaye" class="p-1.5 rounded-sm hover:bg-light-surface text-bleu-profond" title="Modifier"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+                        <button type="button" data-action="toggle" class="p-1.5 rounded-sm hover:bg-light-surface text-light-error" title="Désactiver"><span class="material-symbols-outlined text-[18px]">block</span></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-commission="Éducation &amp; Formation" data-status="Actif">
+                    <td class="px-gutter-md py-3">
+                      <div class="flex items-center gap-gutter-sm">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB59tSrSeX0qYBQQwY5jBSFiXTDo_V6RcIFre6OTNffslb89FDh11fhKiG-Dm6uJdI18LwffHUROmmrw7hglXYQvDbB1ymxeBR2jpELXdBwYAZU4x54fDQ3of9HfihVRIUQVmXPa5F_X7DgG-eFh15yKHCL4iVzbPEI9jywqpdS95l1WosRaLKld-d6lmkRs-9TgOmmBTU-7olDK3I6yn_IfvlWwR-Xl5910RXgtaTgkmx46yooe0PR" alt="Moussa Fall" class="w-8 h-8 rounded-full object-cover shrink-0" data-stitch-original-src="947cd477bdaf74b7===../../images/avatar_moussa.jpg">
+                        <span class="font-label text-label-lg text-bleu-profond" data-design-text-token="label-lg">Moussa Fall</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3 font-body text-body-md tabular-nums" data-design-text-token="body-md">+221 76 530 14 22</td>
+                    <td class="px-gutter-md py-3 font-body text-body-md" data-design-text-token="body-md">moussa.fall@apres.sn</td>
+                    <td class="px-gutter-md py-3 font-body text-body-md" data-design-text-token="body-md">Sébikotane Gare</td>
+                    <td class="px-gutter-md py-3 font-body text-body-md tabular-nums" data-design-text-token="body-md">03/05/2026</td>
+                    <td class="px-gutter-md py-3 font-body text-body-md" data-design-text-token="body-md">Éducation &amp; Formation</td>
+                    <td class="px-gutter-md py-3"><span class="status-badge px-2.5 py-0.5 rounded-full bg-vert-clair text-light-success font-label text-label-md" data-design-text-token="label-md">Actif</span></td>
+                    <td class="px-gutter-md py-3 text-right">
+                      <div class="inline-flex items-center gap-1">
+                        <button type="button" data-action="profile" data-name="Moussa Fall" class="p-1.5 rounded-sm hover:bg-light-surface text-bleu-profond" title="Consulter le profil"><span class="material-symbols-outlined text-[18px]">visibility</span></button>
+                        <button type="button" data-action="edit" data-name="Moussa Fall" class="p-1.5 rounded-sm hover:bg-light-surface text-bleu-profond" title="Modifier"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+                        <button type="button" data-action="toggle" class="p-1.5 rounded-sm hover:bg-light-surface text-light-error" title="Désactiver"><span class="material-symbols-outlined text-[18px]">block</span></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-commission="Santé &amp; Solidarité" data-status="En attente">
+                    <td class="px-gutter-md py-3">
+                      <div class="flex items-center gap-gutter-sm">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4JwvYYu3Z2-xHi8ks_6dt7BFpuax7iemSOihzTn5ZfPZh3E12UYJeSWf1p_AlRlpsn8Y3Hjn_iB__GdCjmcHT00BFW52NCu0aQ3hAYhQO7tn0ef31vlYTyDsau7SigSvWJS8LQoJeWdNPSczOJisAJ236JsiwnLEe5eNPZHE-4G6HVJJXhTImO0ZqWH6Ysli7j4Zw-9fiU4TCDjnAcLpESqnupHMYvI1XweemFewLD59DW8dB12Ux0C9T" alt="Fatou Sarr" class="w-8 h-8 rounded-full object-cover shrink-0" data-stitch-original-src="8b5117362fb06743===../../images/avatar_tresoriere.jpg">
+                        <span class="font-label text-label-lg text-bleu-profond" data-design-text-token="label-lg">Fatou Sarr</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3 font-body text-body-md tabular-nums" data-design-text-token="body-md">+221 78 190 45 02</td>
+                    <td class="px-gutter-md py-3 font-body text-body-md" data-design-text-token="body-md">fatou.sarr@apres.sn</td>
+                    <td class="px-gutter-md py-3 font-body text-body-md" data-design-text-token="body-md">Kip Kip</td>
+                    <td class="px-gutter-md py-3 font-body text-body-md tabular-nums" data-design-text-token="body-md">27/11/2026</td>
+                    <td class="px-gutter-md py-3 font-body text-body-md" data-design-text-token="body-md">Santé &amp; Solidarité</td>
+                    <td class="px-gutter-md py-3"><span class="status-badge px-2.5 py-0.5 rounded-full bg-jaune-apres text-bleu-profond font-label text-label-md" data-design-text-token="label-md">En attente</span></td>
+                    <td class="px-gutter-md py-3 text-right">
+                      <div class="inline-flex items-center gap-1">
+                        <button type="button" data-action="profile" data-name="Fatou Sarr" class="p-1.5 rounded-sm hover:bg-light-surface text-bleu-profond" title="Consulter le profil"><span class="material-symbols-outlined text-[18px]">visibility</span></button>
+                        <button type="button" data-action="edit" data-name="Fatou Sarr" class="p-1.5 rounded-sm hover:bg-light-surface text-bleu-profond" title="Modifier"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+                        <button type="button" data-action="toggle" class="p-1.5 rounded-sm hover:bg-light-surface text-light-success" title="Activer"><span class="material-symbols-outlined text-[18px]">check_circle</span></button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: GESTION DES CONTENUS & CIRCUIT DE PUBLICATION -->
+        <section id="panel-contenus" class="tab-panel hidden flex flex-col gap-gutter-lg">
+          <div class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md flex-wrap">
+              <div>
+                <h2 class="font-title text-title-lg text-bleu-profond" data-design-text-token="title-lg">Gestion des contenus &amp; Circuit éditorial</h2>
+                <p class="font-body text-body-md text-light-outline" data-design-text-token="body-md">Workflow : Brouillon → Soumission → Validation → Publication &amp; Programmation.</p>
+              </div>
+              <button id="open-editor-btn-2" type="button" class="px-gutter-md py-2 rounded-DEFAULT bg-jaune-apres text-bleu-profond font-label text-label-lg flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[18px]">edit_document</span>
+                <span data-design-text-token="label-lg">Ouvrir l&#39;éditeur de contenu</span>
+              </button>
+            </div>
+
+            <!-- CRUD Categories -->
+            <div class="flex items-center gap-gutter-xs flex-wrap">
+              <button type="button" class="crud-pill px-3 py-1.5 rounded-full bg-bleu-profond text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Actualités</button>
+              <button type="button" class="crud-pill px-3 py-1.5 rounded-full bg-light-surface text-light-on-surface font-label text-label-md" data-design-text-token="label-md">Activités</button>
+              <button type="button" class="crud-pill px-3 py-1.5 rounded-full bg-light-surface text-light-on-surface font-label text-label-md" data-design-text-token="label-md">Projets</button>
+              <button type="button" class="crud-pill px-3 py-1.5 rounded-full bg-light-surface text-light-on-surface font-label text-label-md" data-design-text-token="label-md">Événements</button>
+              <button type="button" class="crud-pill px-3 py-1.5 rounded-full bg-light-surface text-light-on-surface font-label text-label-md" data-design-text-token="label-md">Publications</button>
+              <button type="button" class="crud-pill px-3 py-1.5 rounded-full bg-light-surface text-light-on-surface font-label text-label-md" data-design-text-token="label-md">Galeries</button>
+              <button type="button" class="crud-pill px-3 py-1.5 rounded-full bg-light-surface text-light-on-surface font-label text-label-md" data-design-text-token="label-md">Partenaires</button>
+            </div>
+
+            <!-- Workflow Pipeline (4 columns) -->
+            <div class="grid grid-cols-4 gap-gutter-md items-stretch">
+              <div class="bg-light-surface border border-light-outline-variant rounded-DEFAULT p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-lg text-bleu-profond" data-design-text-token="label-lg">1. Brouillon</span>
+                  <span class="px-2 py-0.5 rounded-full bg-light-outline-variant text-light-on-surface font-label text-label-md tabular-nums" data-design-text-token="label-md">2</span>
+                </div>
+                <div class="bg-light-surface-container border border-light-outline-variant rounded-sm p-gutter-sm flex flex-col gap-1">
+                  <div class="font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Campagne santé scolaire</div>
+                  <div class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Rédacteur : I. Diallo</div>
+                </div>
+              </div>
+
+              <div class="bg-light-surface border border-light-outline-variant rounded-DEFAULT p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-lg text-bleu-profond" data-design-text-token="label-lg">2. Soumission</span>
+                  <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-bleu-profond font-label text-label-md tabular-nums" data-design-text-token="label-md">2</span>
+                </div>
+                <div class="bg-light-surface-container border border-light-outline-variant rounded-sm p-gutter-sm flex flex-col gap-1">
+                  <div class="font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Bilan reboisement Tadjabone</div>
+                  <div class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">En attente de relecture</div>
+                </div>
+              </div>
+
+              <div class="bg-light-surface border border-light-outline-variant rounded-DEFAULT p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-lg text-bleu-profond" data-design-text-token="label-lg">3. Validation</span>
+                  <span class="px-2 py-0.5 rounded-full bg-jaune-apres text-bleu-profond font-label text-label-md tabular-nums" data-design-text-token="label-md">1</span>
+                </div>
+                <div class="bg-light-surface-container border border-light-outline-variant rounded-sm p-gutter-sm flex flex-col gap-1">
+                  <div class="font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Programmé · 02/12 à 09:00</div>
+                  <div class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Validé par Secrétaire général</div>
+                </div>
+              </div>
+
+              <div class="bg-light-surface border border-light-outline-variant rounded-DEFAULT p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-lg text-bleu-profond" data-design-text-token="label-lg">4. Publication</span>
+                  <span class="px-2 py-0.5 rounded-full bg-vert-clair text-light-success font-label text-label-md tabular-nums" data-design-text-token="label-md">18</span>
+                </div>
+                <div class="bg-light-surface-container border border-light-outline-variant rounded-sm p-gutter-sm flex flex-col gap-1">
+                  <div class="font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Forum Jeunesse &amp; Numérique</div>
+                  <div class="font-body text-body-sm text-light-success" data-design-text-token="body-sm">En ligne · 28/11/2026</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: GESTION FINANCIÈRE (DONS) -->
+        <section id="panel-finances" class="tab-panel hidden flex flex-col gap-gutter-lg">
+          <div class="p-gutter-md rounded-md bg-light-primary-container border border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-bleu-profond">lock</span>
+              <span class="font-body text-body-md text-bleu-profond" data-design-text-token="body-md">Accès financier restreint aux profils autorisés : Trésorier, Président et Super administrateur.</span>
+            </div>
+            <button id="export-finance-btn" type="button" class="px-gutter-md py-1.5 rounded-DEFAULT bg-bleu-profond text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Rapport financier PDF</button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-md">
+            <div class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-md">
+              <div class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Montant total collecté</div>
+              <div class="font-headline text-headline-md text-bleu-profond tabular-nums" data-design-text-token="headline-md">4 850 000 FCFA</div>
+            </div>
+            <div class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-md">
+              <div class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Campagnes actives</div>
+              <div class="font-headline text-headline-md text-bleu-profond tabular-nums" data-design-text-token="headline-md">4 campagnes</div>
+            </div>
+            <div class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-md">
+              <div class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Reçus délivrés</div>
+              <div class="font-headline text-headline-md text-bleu-profond tabular-nums" data-design-text-token="headline-md">192 reçus</div>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg">
+            <h3 class="font-title text-title-md text-bleu-profond pb-gutter-sm" data-design-text-token="title-md">Dernières transactions</h3>
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-gutter-md py-2.5 font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Référence</th>
+                  <th class="px-gutter-md py-2.5 font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Donateur</th>
+                  <th class="px-gutter-md py-2.5 font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Campagne</th>
+                  <th class="px-gutter-md py-2.5 font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Canal</th>
+                  <th class="px-gutter-md py-2.5 font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Montant</th>
+                  <th class="px-gutter-md py-2.5 font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Reçu</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md tabular-nums" data-design-text-token="body-md">DON-2026-0891</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md" data-design-text-token="body-md">Cheikh Tidiane Mbaye</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md" data-design-text-token="body-md">Équipement Xaran Lab</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md" data-design-text-token="body-md">Wave</td>
+                  <td class="px-gutter-md py-2.5 font-label text-label-lg text-light-success tabular-nums" data-design-text-token="label-lg">25 000 FCFA</td>
+                  <td class="px-gutter-md py-2.5"><button type="button" data-receipt="DON-2026-0891" class="font-label text-label-md text-bleu-profond underline" data-design-text-token="label-md">Voir reçu</button></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md tabular-nums" data-design-text-token="body-md">DON-2026-0890</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md" data-design-text-token="body-md">Donateur anonyme</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md" data-design-text-token="body-md">Solidarité &amp; Santé</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md" data-design-text-token="body-md">Orange Money</td>
+                  <td class="px-gutter-md py-2.5 font-label text-label-lg text-light-success tabular-nums" data-design-text-token="label-lg">10 000 FCFA</td>
+                  <td class="px-gutter-md py-2.5"><button type="button" data-receipt="DON-2026-0890" class="font-label text-label-md text-bleu-profond underline" data-design-text-token="label-md">Voir reçu</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 5: UTILISATEURS, RÔLES & SÉCURITÉ -->
+        <section id="panel-securite" class="tab-panel hidden flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- 10 Rôles & Permissions -->
+            <div class="col-span-7 bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 class="font-title text-title-md text-bleu-profond" data-design-text-token="title-md">Rôles et matrice de permissions (10 rôles)</h2>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <div class="p-gutter-sm rounded-DEFAULT bg-light-surface border border-light-outline-variant flex items-center justify-between">
+                  <span class="font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Super administrateur</span>
+                  <span class="font-body text-body-sm text-light-success" data-design-text-token="body-sm">Tous droits + 2FA</span>
+                </div>
+                <div class="p-gutter-sm rounded-DEFAULT bg-light-surface border border-light-outline-variant flex items-center justify-between">
+                  <span class="font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Administrateur</span>
+                  <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Gestion globale</span>
+                </div>
+                <div class="p-gutter-sm rounded-DEFAULT bg-light-surface border border-light-outline-variant flex items-center justify-between">
+                  <span class="font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Président</span>
+                  <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Validation &amp; Finances</span>
+                </div>
+                <div class="p-gutter-sm rounded-DEFAULT bg-light-surface border border-light-outline-variant flex items-center justify-between">
+                  <span class="font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Secrétaire général</span>
+                  <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Membres &amp; Actes</span>
+                </div>
+                <div class="p-gutter-sm rounded-DEFAULT bg-light-surface border border-light-outline-variant flex items-center justify-between">
+                  <span class="font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Responsable communication</span>
+                  <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Publication &amp; Médias</span>
+                </div>
+                <div class="p-gutter-sm rounded-DEFAULT bg-light-surface border border-light-outline-variant flex items-center justify-between">
+                  <span class="font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Responsable de commission</span>
+                  <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Activités &amp; Bénévoles</span>
+                </div>
+                <div class="p-gutter-sm rounded-DEFAULT bg-light-surface border border-light-outline-variant flex items-center justify-between">
+                  <span class="font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Responsable événementiel</span>
+                  <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Événements &amp; Inscriptions</span>
+                </div>
+                <div class="p-gutter-sm rounded-DEFAULT bg-light-surface border border-light-outline-variant flex items-center justify-between">
+                  <span class="font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Trésorier</span>
+                  <span class="font-body text-body-sm text-light-success" data-design-text-token="body-sm">Dons &amp; Rapports</span>
+                </div>
+                <div class="p-gutter-sm rounded-DEFAULT bg-light-surface border border-light-outline-variant flex items-center justify-between">
+                  <span class="font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Rédacteur</span>
+                  <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Brouillon &amp; Soumission</span>
+                </div>
+                <div class="p-gutter-sm rounded-DEFAULT bg-light-surface border border-light-outline-variant flex items-center justify-between">
+                  <span class="font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Membre</span>
+                  <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Espace personnel</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sécurité, 2FA, Sauvegardes & Journal -->
+            <div class="col-span-5 bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 class="font-title text-title-md text-bleu-profond" data-design-text-token="title-md">Sécurité, 2FA &amp; Sauvegardes</h2>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="p-gutter-sm rounded-DEFAULT bg-vert-clair flex items-center justify-between">
+                  <span class="font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Double authentification (2FA) admins</span>
+                  <span class="font-label text-label-md text-light-success" data-design-text-token="label-md">Obligatoire</span>
+                </div>
+                <div class="p-gutter-sm rounded-DEFAULT bg-light-surface border border-light-outline-variant flex items-center justify-between">
+                  <div>
+                    <div class="font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Dernière sauvegarde chiffrée</div>
+                    <div class="font-body text-body-sm text-light-outline tabular-nums" data-design-text-token="body-sm">29/11/2026 à 03:00</div>
+                  </div>
+                  <button id="backup-btn" type="button" class="px-3 py-1 rounded-DEFAULT bg-bleu-profond text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Sauvegarder</button>
+                </div>
+                <div class="p-gutter-sm rounded-DEFAULT bg-light-surface border border-light-outline-variant">
+                  <div class="font-label text-label-md text-bleu-profond pb-1" data-design-text-token="label-md">Journal des connexions &amp; actions</div>
+                  <ul class="flex flex-col gap-1 font-body text-body-sm text-light-outline tabular-nums">
+                    <li data-design-text-token="body-sm">16:12 · M. Diop · Connexion 2FA (Dakar/Sébikotane)</li>
+                    <li data-design-text-token="body-sm">15:40 · F. Sarr · Export rapport financier</li>
+                    <li data-design-text-token="body-sm">14:15 · A. Ndiaye · Validation article #142</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: SUGGESTIONS, RDV & RAPPORTS (Fallback view for other sidebar links) -->
+        <section id="panel-citoyens" class="tab-panel hidden flex flex-col gap-gutter-lg">
+          <div class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-lg text-bleu-profond" data-design-text-token="title-lg">Relations citoyennes, Rendez-vous &amp; Newsletter</h2>
+            <div class="grid grid-cols-3 gap-gutter-md">
+              <div class="p-gutter-md rounded-DEFAULT bg-light-surface border border-light-outline-variant">
+                <div class="font-label text-label-lg text-bleu-profond" data-design-text-token="label-lg">Éclairage public — Kip Kip</div>
+                <p class="font-body text-body-sm text-light-outline pt-1" data-design-text-token="body-sm">Signalement citoyen reçu le 28/11/2026 · Assigné à Commission Cadre de vie.</p>
+              </div>
+              <div class="p-gutter-md rounded-DEFAULT bg-light-surface border border-light-outline-variant">
+                <div class="font-label text-label-lg text-bleu-profond" data-design-text-token="label-lg">RDV Partenariat — 03/12 à 10:30</div>
+                <p class="font-body text-body-sm text-light-outline pt-1" data-design-text-token="body-sm">Centre Tadjabone · Interlocuteur : Secrétaire général.</p>
+              </div>
+              <div class="p-gutter-md rounded-DEFAULT bg-light-surface border border-light-outline-variant">
+                <div class="font-label text-label-lg text-bleu-profond" data-design-text-token="label-lg">Newsletter décembre 2026</div>
+                <p class="font-body text-body-sm text-light-outline pt-1 tabular-nums" data-design-text-token="body-sm">1 840 abonnés actifs · Envoi prévu le 04/12.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- NOTIFICATIONS DRAWER -->
+    <div id="notif-drawer" class="hidden fixed top-16 right-6 z-40 w-96 bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-md shadow-lg flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+        <span class="font-title text-title-sm text-bleu-profond" data-design-text-token="title-sm">Centre de notifications (7)</span>
+        <button id="close-notif-btn" type="button" class="text-light-outline hover:text-bleu-profond"><span class="material-symbols-outlined text-[18px]">close</span></button>
+      </div>
+      <ul class="flex flex-col gap-gutter-xs font-body text-body-sm">
+        <li class="p-2 rounded-sm bg-light-surface" data-design-text-token="body-sm"><strong>Adhésions :</strong> 3 nouvelles demandes à valider.</li>
+        <li class="p-2 rounded-sm bg-light-surface" data-design-text-token="body-sm"><strong>Inscriptions :</strong> 14 inscrits au Forum Jeunesse.</li>
+        <li class="p-2 rounded-sm bg-light-surface" data-design-text-token="body-sm"><strong>Candidatures :</strong> 2 bénévoles pour Xaran Lab.</li>
+        <li class="p-2 rounded-sm bg-light-surface" data-design-text-token="body-sm"><strong>Suggestions :</strong> Nouveau signalement quartier Kip Kip.</li>
+        <li class="p-2 rounded-sm bg-light-surface" data-design-text-token="body-sm"><strong>Partenariats :</strong> Dossier reçu d&#39;une ONG locale.</li>
+        <li class="p-2 rounded-sm bg-light-surface" data-design-text-token="body-sm"><strong>Rendez-vous :</strong> Demande confirmée pour le 03/12.</li>
+        <li class="p-2 rounded-sm bg-jaune-apres/30" data-design-text-token="body-sm"><strong>Publications :</strong> 2 articles en attente de validation.</li>
+      </ul>
+    </div>
+
+    <!-- CONTENT EDITOR MODAL -->
+    <div id="editor-modal" class="hidden fixed inset-0 z-50 bg-vert-fonce/60 flex items-center justify-center p-gutter-lg">
+      <div class="w-full max-w-xl bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+          <h3 class="font-title text-title-md text-bleu-profond" data-design-text-token="title-md">Éditeur de contenu &amp; Programmation</h3>
+          <button id="close-editor-btn" type="button" class="text-light-outline hover:text-bleu-profond"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <input type="text" placeholder="Titre du contenu..." class="w-full px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface font-body text-body-md">
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <select class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface font-body text-body-md">
+              <option>Actualités</option>
+              <option>Activités</option>
+              <option>Projets</option>
+              <option>Événements</option>
+              <option>Publications</option>
+            </select>
+            <select class="px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface font-body text-body-md">
+              <option>Brouillon</option>
+              <option>Soumission</option>
+              <option>Validation</option>
+              <option>Publication programmée</option>
+            </select>
+          </div>
+          <textarea rows="3" placeholder="Contenu éditorial..." class="w-full px-3 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface font-body text-body-md"></textarea>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="p-2 rounded-DEFAULT border border-dashed border-light-outline-variant text-center font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Ajouter une image (JPG/PNG)</div>
+            <div class="p-2 rounded-DEFAULT border border-dashed border-light-outline-variant text-center font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Joindre un document (PDF)</div>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <button id="cancel-editor-btn" type="button" class="px-gutter-md py-2 rounded-DEFAULT border border-light-outline-variant font-label text-label-md text-bleu-profond" data-design-text-token="label-md">Annuler</button>
+          <button id="save-editor-btn" type="button" class="px-gutter-md py-2 rounded-DEFAULT bg-jaune-apres text-bleu-profond font-label text-label-lg" data-design-text-token="label-lg">Soumettre pour validation</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="admin-toast" class="hidden fixed bottom-6 right-6 z-50 px-gutter-md py-3 rounded-DEFAULT bg-bleu-profond text-light-on-primary font-label text-label-md shadow-lg"></div>
+  </div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById('admin-toast');
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2800);
+      }
+
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      const tabPills = document.querySelectorAll('.tab-pill');
+      const navItems = document.querySelectorAll('.nav-item');
+
+      function activateTab(target) {
+        const panelId = 'panel-' + (target === 'rapports' ? 'dashboard' : target);
+        tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== panelId));
+        tabPills.forEach(btn => {
+          const isMatch = btn.dataset.tabBtn === target;
+          btn.classList.toggle('bg-bleu-profond', isMatch);
+          btn.classList.toggle('text-light-on-primary', isMatch);
+          btn.classList.toggle('bg-light-surface', !isMatch);
+          btn.classList.toggle('text-light-on-surface', !isMatch);
+        });
+      }
+
+      tabPills.forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.tabBtn)));
+      navItems.forEach(btn => btn.addEventListener('click', () => {
+        activateTab(btn.dataset.navTarget);
+        navItems.forEach(n => {
+          n.classList.remove('bg-jaune-apres', 'text-bleu-profond', 'font-label', 'text-label-lg');
+          n.classList.add('text-light-on-primary/85');
+        });
+        btn.classList.add('bg-jaune-apres', 'text-bleu-profond', 'font-label', 'text-label-lg');
+        btn.classList.remove('text-light-on-primary/85');
+      }));
+
+      // Period selector
+      const periodBtns = document.querySelectorAll('.period-btn');
+      const chartSub = document.getElementById('chart-subtitle');
+      const periodLabels = {
+        mois: 'Données consolidées — Période mensuelle 2026',
+        trimestre: 'Données consolidées — Vue trimestrielle 2026',
+        annee: 'Données consolidées — Bilan annuel 2024–2026'
+      };
+      periodBtns.forEach(btn => btn.addEventListener('click', () => {
+        periodBtns.forEach(b => {
+          b.classList.remove('bg-bleu-profond', 'text-light-on-primary');
+          b.classList.add('text-light-on-surface');
+        });
+        btn.classList.add('bg-bleu-profond', 'text-light-on-primary');
+        chartSub.textContent = periodLabels[btn.dataset.period];
+      }));
+
+      // Notifications drawer
+      const notifDrawer = document.getElementById('notif-drawer');
+      document.getElementById('notif-toggle-btn').addEventListener('click', () => notifDrawer.classList.toggle('hidden'));
+      document.getElementById('close-notif-btn').addEventListener('click', () => notifDrawer.classList.add('hidden'));
+
+      // Editor modal
+      const editorModal = document.getElementById('editor-modal');
+      [document.getElementById('open-editor-btn'), document.getElementById('open-editor-btn-2')].forEach(el => {
+        if (el) el.addEventListener('click', () => editorModal.classList.remove('hidden'));
+      });
+      [document.getElementById('close-editor-btn'), document.getElementById('cancel-editor-btn')].forEach(el => {
+        if (el) el.addEventListener('click', () => editorModal.classList.add('hidden'));
+      });
+      document.getElementById('save-editor-btn').addEventListener('click', () => {
+        editorModal.classList.add('hidden');
+        showToast('Contenu soumis au circuit de validation.');
+      });
+
+      // Actions & Exports
+      document.getElementById('export-csv-btn').addEventListener('click', () => showToast('Export Excel/CSV des membres prêt.'));
+      document.getElementById('add-member-btn').addEventListener('click', () => showToast('Formulaire d\'ajout membre ouvert.'));
+      document.getElementById('export-finance-btn').addEventListener('click', () => showToast('Rapport financier généré (accès Trésorier).'));
+      document.getElementById('backup-btn').addEventListener('click', () => showToast('Sauvegarde chiffrée lancée avec succès.'));
+      document.querySelectorAll('[data-quick-validate]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.textContent = 'Validé';
+          showToast('Élément validé dans le circuit éditorial.');
+        });
+      });
+      document.querySelectorAll('[data-receipt]').forEach(btn => {
+        btn.addEventListener('click', () => showToast('Reçu fiscal ' + btn.dataset.receipt + ' affiché.'));
+      });
+    })();
+  </script>
+
+
+</body></html>

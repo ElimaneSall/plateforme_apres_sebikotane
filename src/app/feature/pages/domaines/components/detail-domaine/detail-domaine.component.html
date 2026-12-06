@@ -1,0 +1,155 @@
+<!-- detail-domaine.component.html -->
+<div *ngIf="domaine; else notFound">
+
+  <!-- SÉLECTEUR DES 9 DOMAINES -->
+  <div class="bg-blanc border-b border-light-outline-variant py-3">
+    <div class="max-w-7xl mx-auto px-6 flex flex-wrap items-center gap-2">
+      <button *ngFor="let d of domainesListe"
+              type="button"
+              (click)="selectDomaine(d.id)"
+              class="dom-tab px-3 py-1.5 rounded-full font-label text-label-sm"
+              [class.bg-bleu-profond]="domaine.id === d.id"
+              [class.text-blanc]="domaine.id === d.id"
+              [class.bg-light-surface]="domaine.id !== d.id"
+              [class.text-vert-fonce]="domaine.id !== d.id">
+        {{ d.nomCourt }}
+      </button>
+    </div>
+  </div>
+
+  <!-- HERO DOMAINE -->
+  <section class="relative w-full min-h-[380px] flex items-center overflow-hidden bg-bleu-profond">
+    <img [src]="domaine.heroImg" [alt]="domaine.nom"
+         class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-bleu-profond/85 md:bg-gradient-to-r md:from-bleu-profond/95 md:via-bleu-profond/85 md:to-bleu-profond/50"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-12 w-full">
+      <nav aria-label="Fil d'Ariane" class="mb-4">
+        <ol class="flex items-center gap-2 text-blanc/80 font-body text-body-sm">
+          <li><a routerLink="/" class="hover:text-blanc">Accueil</a></li>
+          <li aria-hidden="true"><span class="material-symbols-outlined text-[16px]">chevron_right</span></li>
+          <li><a routerLink="/domaines" class="hover:text-blanc">Nos domaines</a></li>
+          <li aria-hidden="true"><span class="material-symbols-outlined text-[16px]">chevron_right</span></li>
+          <li aria-current="page" class="text-jaune-apres font-label text-label-sm">{{ domaine.nom }}</li>
+        </ol>
+      </nav>
+      <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-blanc mb-3">
+        {{ domaine.nom }}
+      </h1>
+      <p class="font-title text-title-lg text-blanc max-w-2xl">{{ domaine.sousTitre }}</p>
+    </div>
+  </section>
+
+  <!-- PRÉSENTATION + OBJECTIFS -->
+  <section class="py-14 bg-blanc border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-7 flex flex-col gap-3">
+        <h2 class="font-headline text-headline-md text-bleu-profond">Présentation du programme</h2>
+        <p class="font-body text-body-lg text-light-on-surface">{{ domaine.presentation }}</p>
+      </div>
+      <div class="lg:col-span-5 bg-vert-clair rounded-md border border-light-outline-variant p-6 flex flex-col gap-3">
+        <h2 class="font-title text-title-lg text-bleu-profond">Objectifs clés</h2>
+        <ul class="list-disc pl-5 font-body text-body-md text-vert-fonce flex flex-col gap-1.5">
+          <li *ngFor="let obj of domaine.objectifs">{{ obj }}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITÉS + PROJETS -->
+  <section class="py-14 bg-light-surface">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="bg-blanc rounded-md border border-light-outline-variant p-6 flex flex-col gap-3">
+        <h2 class="font-headline text-headline-md text-bleu-profond">Activités phares</h2>
+        <ul class="flex flex-col gap-2 font-body text-body-md text-light-on-surface">
+          <li *ngFor="let act of domaine.activites" class="p-3 rounded bg-light-surface">{{ act }}</li>
+        </ul>
+      </div>
+      <div class="bg-blanc rounded-md border border-light-outline-variant p-6 flex flex-col gap-3">
+        <h2 class="font-headline text-headline-md text-bleu-profond">Projets en cours</h2>
+        <div class="flex flex-col gap-3">
+          <div *ngFor="let p of domaine.projets" class="p-4 rounded bg-light-primary-container">
+            <h3 class="font-title text-title-sm text-bleu-profond">{{ p.titre }}</h3>
+            <p class="font-body text-body-sm text-vert-fonce mt-1">{{ p.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHIFFRES + ACTUALITÉS -->
+  <section class="py-14 bg-blanc border-y border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-5 flex flex-col gap-4">
+        <h2 class="font-headline text-headline-md text-bleu-profond">Chiffres clés</h2>
+        <div class="grid grid-cols-2 gap-4">
+          <div *ngFor="let c of domaine.chiffres"
+               class="p-4 rounded bg-light-surface border border-light-outline-variant">
+            <span class="font-display text-headline-md text-bleu-profond">{{ c.valeur }}</span>
+            <p class="font-body text-body-sm text-light-outline">{{ c.libelle }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-7 flex flex-col gap-4">
+        <h2 class="font-headline text-headline-md text-bleu-profond">Actualités du domaine</h2>
+        <article class="p-5 rounded bg-light-surface border border-light-outline-variant flex items-center justify-between gap-4">
+          <div>
+            <span class="font-label text-label-sm text-light-success">{{ domaine.actualite.categorie }}</span>
+            <h3 class="font-title text-title-md text-bleu-profond mt-1">{{ domaine.actualite.titre }}</h3>
+          </div>
+          <a *ngIf="domaine.actualite.id"
+             [routerLink]="['/actualites', domaine.actualite.id]"
+             class="px-4 py-2 rounded bg-bleu-profond text-blanc font-label text-label-md shrink-0">Lire</a>
+          <a *ngIf="!domaine.actualite.id"
+             routerLink="/actualites"
+             class="px-4 py-2 rounded bg-bleu-profond text-blanc font-label text-label-md shrink-0">Lire</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIE + PARTENAIRES -->
+  <section class="py-14 bg-light-surface">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col gap-10">
+      <div *ngIf="domaine.galerie.length">
+        <h2 class="font-headline text-headline-md text-bleu-profond mb-5">Galerie photos</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <img *ngFor="let img of domaine.galerie" [src]="img" alt="Galerie"
+               class="w-full h-44 object-cover rounded border border-light-outline-variant">
+        </div>
+      </div>
+      <div>
+        <h2 class="font-headline text-headline-md text-bleu-profond mb-4">Partenaires du domaine</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div *ngFor="let p of domaine.partenaires"
+               class="h-16 rounded bg-blanc border border-light-outline-variant flex items-center justify-center font-label text-label-md text-light-outline">
+            {{ p }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-14 bg-vert-clair border-t border-light-outline-variant text-center">
+    <div class="max-w-3xl mx-auto px-6 flex flex-col items-center gap-4">
+      <h2 class="font-headline text-headline-lg text-bleu-profond">Soutenez nos initiatives</h2>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a routerLink="/faire-don"
+           class="px-6 py-3 rounded bg-jaune-apres text-bleu-profond font-label text-label-lg">Faire un don</a>
+        <a routerLink="/devenir-membre"
+           class="px-6 py-3 rounded bg-bleu-profond text-blanc font-label text-label-lg">Devenir bénévole</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<ng-template #notFound>
+  <div class="max-w-3xl mx-auto px-6 py-20 text-center">
+    <h2 class="font-headline text-headline-lg text-bleu-profond">Domaine introuvable</h2>
+    <p class="mt-2 text-light-outline">Aucun domaine ne correspond à « {{ domaineId }} ».</p>
+    <a routerLink="/domaines"
+       class="inline-block mt-6 px-5 py-2.5 rounded bg-bleu-profond text-blanc font-label">
+      Voir tous les domaines
+    </a>
+  </div>
+</ng-template>

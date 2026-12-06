@@ -1,0 +1,153 @@
+<!-- evenements.component.html -->
+<!-- 1. HERO -->
+<section class="relative w-full min-h-[380px] flex items-center overflow-hidden bg-bleu-profond">
+  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDf90cgP8kcNzQUBQjj-MysdbS7O4rREjQipzg_k7m9o6STA857_w7DM_KEcLQmBd8XZxC4aTd0eAOA9EccTLU0NdT1v4zbmPARJZhckFfhlaNVdQqkUxB9XLuPEV9A3wrMvlnFjnkmxhlTXl_ke0Nh1mHXTkDd-HTUn2HhVFA-uYLMII9_LYJKHmazdjyihQnveo3z4FBwA4baSoHZ7__zNUwZOETgLMnM7ReO2t3xwI-IbafN24hH"
+       alt="Événement associatif APRES à Sébikotane"
+       class="absolute inset-0 w-full h-full object-cover">
+  <div class="absolute inset-0 bg-bleu-profond/85 md:bg-gradient-to-r md:from-bleu-profond/95 md:via-bleu-profond/85 md:to-bleu-profond/50"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 py-14 w-full flex flex-col gap-4">
+    <nav aria-label="Fil d'Ariane">
+      <ol class="flex items-center gap-2 text-blanc/80 font-body text-body-sm">
+        <li><a routerLink="/" class="hover:text-blanc">Accueil</a></li>
+        <li aria-hidden="true"><span class="material-symbols-outlined text-[16px]">chevron_right</span></li>
+        <li aria-current="page" class="text-jaune-apres font-label text-label-sm">Événements & Inscriptions</li>
+      </ol>
+    </nav>
+    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-blanc max-w-3xl">
+      Participez à nos prochains rendez-vous
+    </h1>
+    <p class="font-title text-title-lg text-blanc max-w-2xl">
+      Engagez-vous, participez et contribuez au changement.
+    </p>
+  </div>
+</section>
+
+<!-- 2. FILTRES + VUE -->
+<section class="bg-blanc border-b border-light-outline-variant py-6">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="flex flex-wrap items-center gap-3">
+      <select (change)="onDomaineChange($any($event.target).value)"
+              class="px-3.5 py-2 rounded bg-light-surface border border-light-outline-variant text-body-md focus:outline-none">
+        <option *ngFor="let d of domaineOptions" [value]="d.value">{{ d.label }}</option>
+      </select>
+      <select (change)="onPeriodeChange($any($event.target).value)"
+              class="px-3.5 py-2 rounded bg-light-surface border border-light-outline-variant text-body-md focus:outline-none">
+        <option *ngFor="let p of periodeOptions" [value]="p.value">{{ p.label }}</option>
+      </select>
+    </div>
+
+    <div class="inline-flex rounded border border-light-outline-variant p-1 bg-light-surface self-start">
+      <button type="button" (click)="toggleView('list')"
+              class="px-4 py-1.5 rounded font-label text-label-md"
+              [class.bg-bleu-profond]="vue === 'list'"
+              [class.text-blanc]="vue === 'list'"
+              [class.text-vert-fonce]="vue !== 'list'">
+        Vue Liste
+      </button>
+      <button type="button" (click)="toggleView('cal')"
+              class="px-4 py-1.5 rounded font-label text-label-md"
+              [class.bg-bleu-profond]="vue === 'cal'"
+              [class.text-blanc]="vue === 'cal'"
+              [class.text-vert-fonce]="vue !== 'cal'">
+        Calendrier mensuel
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- VUE LISTE -->
+<section *ngIf="vue === 'list'" class="py-12 bg-light-surface">
+  <div class="max-w-7xl mx-auto px-6">
+    <div *ngIf="loading" class="text-center py-10 text-light-outline">Chargement…</div>
+    <div *ngIf="!loading && evenements.length === 0" class="text-center py-10 text-light-outline">
+      Aucun événement ne correspond aux filtres.
+    </div>
+
+    <div *ngIf="!loading && evenements.length"
+         class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+      <article *ngFor="let e of evenements; trackBy: trackById"
+               class="bg-blanc rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col sm:flex-row h-full">
+        <img [src]="e.image" [alt]="e.titre"
+             class="w-full sm:w-44 h-48 sm:h-auto object-cover shrink-0">
+        <div class="p-6 flex flex-col justify-between gap-4 flex-1">
+          <div class="flex flex-col gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm"
+                    [ngClass]="e.statutBadgeClass">{{ e.statutLabel }}</span>
+              <span class="font-label text-label-sm text-bleu-profond">{{ e.domaineLabel }}</span>
+            </div>
+            <h2 class="font-title text-title-lg text-bleu-profond">{{ e.titre }}</h2>
+            <p class="font-body text-body-sm text-light-outline">
+              {{ e.dateLabel }} · {{ e.heure }} · {{ e.lieu }}
+            </p>
+
+            <p *ngIf="e.statut === 'inscriptions-ouvertes'"
+               class="font-label text-label-sm text-light-success tabular-nums">
+              {{ e.placesDisponibles }} places disponibles
+            </p>
+            <p *ngIf="e.statut === 'liste-attente'"
+               class="font-label text-label-sm text-light-outline tabular-nums">
+              {{ e.inscrits }} / {{ e.placesTotal }} inscrits
+            </p>
+            <p *ngIf="e.statut === 'complet'"
+               class="font-label text-label-sm text-light-outline tabular-nums">
+              0 place restante
+            </p>
+            <p *ngIf="e.statut === 'inscriptions-cloturees'"
+               class="font-label text-label-sm text-light-outline">
+              Session de travail interne
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <a *ngIf="e.statut === 'inscriptions-ouvertes'"
+               [routerLink]="['/evenements', e.id]"
+               class="px-4 py-2 rounded bg-jaune-apres text-bleu-profond font-label text-label-md">
+              S'inscrire
+            </a>
+            <a *ngIf="e.statut === 'liste-attente'"
+               [routerLink]="['/evenements', e.id]"
+               class="px-4 py-2 rounded bg-bleu-profond text-blanc font-label text-label-md">
+              Rejoindre la liste
+            </a>
+            <a [routerLink]="['/evenements', e.id]"
+               class="font-label text-label-md text-bleu-profond hover:underline">
+              Détails
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- VUE CALENDRIER -->
+<section *ngIf="vue === 'cal'" class="py-12 bg-light-surface">
+  <div class="max-w-5xl mx-auto px-6 bg-blanc rounded-lg border border-light-outline-variant p-6">
+    <h2 class="font-headline text-headline-md text-bleu-profond mb-6">{{ calendrierMois }}</h2>
+    <div class="grid grid-cols-7 gap-2 text-center font-label text-label-sm text-light-outline mb-2">
+      <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+    </div>
+    <div class="grid grid-cols-7 gap-2 font-body text-body-sm">
+      <div *ngFor="let j of calendrierJours"
+           class="h-20 p-2 rounded bg-light-surface"
+           [class.text-light-outline]="j === null">
+        <ng-container *ngIf="j !== null">
+          <div class="flex items-start justify-between">
+            <span>{{ j }}</span>
+            <span *ngIf="evenementsDuJour(j).length"
+                  class="w-2 h-2 rounded-full bg-vert-apres mt-1"></span>
+          </div>
+          <a *ngFor="let e of evenementsDuJour(j)"
+             [routerLink]="['/evenements', e.id]"
+             class="block mt-1 text-label-sm font-label rounded px-1 py-0.5 truncate"
+             [ngClass]="e.statut === 'complet'
+               ? 'bg-jaune-apres text-bleu-profond'
+               : 'bg-vert-clair text-bleu-profond border border-vert-apres'">
+            {{ e.titre | slice:0:12 }}…
+          </a>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</section>

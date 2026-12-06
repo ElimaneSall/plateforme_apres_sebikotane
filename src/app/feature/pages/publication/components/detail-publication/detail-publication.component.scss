@@ -1,0 +1,12 @@
+// detail-publication.component.scss
+.apercu-content {
+  h3 {
+    font-weight: 600;
+    color: #17324D;
+    margin-top: 1rem;
+    font-size: 18px;
+  }
+  p { margin: 0.5rem 0; line-height: 1.6; }
+  ul { list-style: disc; padding-left: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  li { line-height: 1.5; }
+}

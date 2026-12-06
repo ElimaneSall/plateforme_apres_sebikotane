@@ -1,0 +1,180 @@
+<!-- detail-evenement.component.html -->
+<div *ngIf="evenement; else notFound">
+
+  <!-- HERO -->
+  <section class="relative w-full min-h-[360px] flex items-center overflow-hidden bg-bleu-profond">
+    <img [src]="evenement.image" [alt]="evenement.titre"
+         class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-bleu-profond/85 md:bg-gradient-to-r md:from-bleu-profond/95 md:via-bleu-profond/85 md:to-bleu-profond/50"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-12 w-full flex flex-col gap-3">
+      <span *ngIf="evenement.statut === 'inscriptions-ouvertes'"
+            class="self-start px-3 py-1 rounded-full bg-light-success text-light-on-success font-label text-label-md">
+        Inscriptions ouvertes · {{ evenement.placesDisponibles }} places
+      </span>
+      <span *ngIf="evenement.statut === 'liste-attente'"
+            class="self-start px-3 py-1 rounded-full bg-jaune-apres text-bleu-profond font-label text-label-md">
+        Liste d'attente
+      </span>
+      <span *ngIf="evenement.statut === 'complet'"
+            class="self-start px-3 py-1 rounded-full bg-light-error text-light-on-error font-label text-label-md">
+        Complet
+      </span>
+      <span *ngIf="evenement.statut === 'inscriptions-cloturees'"
+            class="self-start px-3 py-1 rounded-full bg-light-outline-variant text-vert-fonce font-label text-label-md">
+        Inscriptions clôturées
+      </span>
+
+      <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-blanc">
+        {{ evenement.titre }}
+      </h1>
+      <p class="font-title text-title-md text-blanc">
+        {{ evenement.dateLabel }} · {{ evenement.heure }} · {{ evenement.lieu }}
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTENU + INSCRIPTION -->
+  <section class="py-12 bg-blanc">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+      <!-- Colonne gauche -->
+      <div class="lg:col-span-7 flex flex-col gap-7">
+        <div>
+          <h2 class="font-headline text-headline-md text-bleu-profond mb-2">Description & Objectifs</h2>
+          <p class="font-body text-body-md text-light-on-surface">
+            {{ evenement.description || evenement.resume }}
+          </p>
+          <p *ngIf="evenement.objectifs" class="font-body text-body-md text-light-on-surface mt-2">
+            {{ evenement.objectifs }}
+          </p>
+        </div>
+
+        <div *ngIf="evenement.programme?.length">
+          <h2 class="font-headline text-headline-md text-bleu-profond mb-3">Programme de la matinée</h2>
+          <ul class="flex flex-col gap-2 font-body text-body-md">
+            <li *ngFor="let p of evenement.programme" class="p-3 rounded bg-light-surface">
+              <strong>{{ p.heure }} :</strong> {{ p.description }}
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div *ngIf="evenement.intervenants"
+               class="p-4 rounded bg-light-surface border border-light-outline-variant">
+            <h3 class="font-title text-title-sm text-bleu-profond">Intervenants</h3>
+            <p class="font-body text-body-sm text-light-outline mt-1">{{ evenement.intervenants }}</p>
+          </div>
+          <div *ngIf="evenement.infosPratiques"
+               class="p-4 rounded bg-light-surface border border-light-outline-variant">
+            <h3 class="font-title text-title-sm text-bleu-profond">Infos pratiques</h3>
+            <p class="font-body text-body-sm text-light-outline mt-1">{{ evenement.infosPratiques }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aside : inscription -->
+      <aside class="lg:col-span-5 bg-light-surface rounded-lg border border-light-outline-variant p-6 flex flex-col gap-4 self-start">
+
+        <!-- Confirmation -->
+        <div *ngIf="inscriptionResult"
+             class="p-4 rounded bg-vert-clair border border-vert-apres flex flex-col gap-3">
+          <span class="font-label text-label-sm text-light-success">
+            Inscription confirmée · E-mail envoyé
+          </span>
+          <h3 class="font-title text-title-lg text-bleu-profond">Votre pass QR Code APRES DIGITAL</h3>
+          <p class="font-body text-body-md text-vert-fonce">
+            Présentez ce QR code à l'accueil ({{ evenement.lieu }}).
+          </p>
+          <div class="flex items-center gap-3">
+            <svg width="96" height="96" viewBox="0 0 24 24"
+                 class="bg-blanc p-2 rounded border border-bleu-profond shrink-0"
+                 aria-label="QR Code de confirmation">
+              <rect x="2" y="2" width="6" height="6" fill="#17324D"></rect>
+              <rect x="16" y="2" width="6" height="6" fill="#17324D"></rect>
+              <rect x="2" y="16" width="6" height="6" fill="#17324D"></rect>
+              <rect x="10" y="10" width="4" height="4" fill="#17324D"></rect>
+              <rect x="16" y="16" width="6" height="6" fill="#17324D"></rect>
+            </svg>
+            <div class="font-body text-body-sm">
+              <p class="text-bleu-profond"><strong>Réf. :</strong> {{ inscriptionResult.id }}</p>
+              <p class="text-bleu-profond"><strong>QR :</strong> {{ inscriptionResult.qrCode }}</p>
+              <p class="text-light-outline">{{ inscriptionResult.nombreParticipants }} participant(s)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulaire (visible si statut ouvert ou liste d'attente) -->
+        <ng-container *ngIf="!inscriptionResult">
+          <h2 class="font-title text-title-lg text-bleu-profond">
+            {{ evenement.statut === 'liste-attente' ? 'Rejoindre la liste d\'attente' :
+               evenement.statut === 'inscriptions-ouvertes' ? 'S\'inscrire à cet événement' :
+               'Inscriptions fermées' }}
+          </h2>
+
+          <p *ngIf="evenement.statut === 'complet'"
+             class="font-body text-body-sm text-light-error">
+            Cet événement est complet. Revenez plus tard pour de nouvelles sessions.
+          </p>
+          <p *ngIf="evenement.statut === 'inscriptions-cloturees'"
+             class="font-body text-body-sm text-light-outline">
+            Les inscriptions sont clôturées pour cet événement.
+          </p>
+
+          <form *ngIf="evenement.statut === 'inscriptions-ouvertes' || evenement.statut === 'liste-attente'"
+                [formGroup]="inscriptionForm"
+                (ngSubmit)="onSubmit()"
+                class="flex flex-col gap-3">
+            <input type="text" formControlName="nomComplet" placeholder="Nom complet"
+                   class="px-3.5 py-2.5 rounded bg-blanc border border-light-outline-variant focus:outline-none"
+                   [class.border-light-error]="isFieldInvalid('nomComplet')">
+            <input type="tel" formControlName="telephone" placeholder="Téléphone (+221)"
+                   class="px-3.5 py-2.5 rounded bg-blanc border border-light-outline-variant focus:outline-none"
+                   [class.border-light-error]="isFieldInvalid('telephone')">
+            <input type="email" formControlName="email" placeholder="Adresse e-mail"
+                   class="px-3.5 py-2.5 rounded bg-blanc border border-light-outline-variant focus:outline-none"
+                   [class.border-light-error]="isFieldInvalid('email')">
+            <input type="text" formControlName="quartier" placeholder="Quartier"
+                   class="px-3.5 py-2.5 rounded bg-blanc border border-light-outline-variant focus:outline-none"
+                   [class.border-light-error]="isFieldInvalid('quartier')">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-bleu-profond">Nombre de participants</span>
+              <input type="number" formControlName="nombreParticipants" min="1" max="5"
+                     class="px-3.5 py-2.5 rounded bg-blanc border border-light-outline-variant focus:outline-none"
+                     [class.border-light-error]="isFieldInvalid('nombreParticipants')">
+            </label>
+            <label class="flex items-start gap-2 cursor-pointer">
+              <input type="checkbox" formControlName="accepteConditions"
+                     class="mt-0.5 rounded border-light-outline text-bleu-profond"
+                     [class.border-light-error]="isFieldInvalid('accepteConditions')">
+              <span class="font-body text-body-sm text-light-on-surface">
+                J'accepte les conditions de participation et l'envoi de ma confirmation par e-mail.
+              </span>
+            </label>
+
+            <div *ngIf="error" class="p-2 rounded bg-light-error/10 text-light-error font-body text-body-sm">
+              {{ error }}
+            </div>
+
+            <button type="submit" [disabled]="submitting"
+                    class="w-full py-3 rounded bg-jaune-apres text-bleu-profond font-label text-label-lg disabled:opacity-60">
+              {{ submitting ? 'Envoi…' :
+                 evenement.statut === 'liste-attente' ? 'Rejoindre la liste d\'attente' :
+                 'Confirmer et obtenir mon QR code' }}
+            </button>
+          </form>
+        </ng-container>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<ng-template #notFound>
+  <div class="max-w-3xl mx-auto px-6 py-20 text-center">
+    <h2 class="font-headline text-headline-lg text-bleu-profond">Événement introuvable</h2>
+    <p class="mt-2 text-light-outline">Aucun événement ne correspond à « {{ evenementId }} ».</p>
+    <a routerLink="/evenements"
+       class="inline-block mt-6 px-5 py-2.5 rounded bg-bleu-profond text-blanc font-label">
+      Voir tous les événements
+    </a>
+  </div>
+</ng-template>

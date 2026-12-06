@@ -1,0 +1,336 @@
+<!-- HERO -->
+<section class="relative w-full min-h-[380px] flex items-center overflow-hidden bg-bleu-profond">
+  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTAReHKpnkSFQLl0Kd-DRH4ez6LebcwfRRWcVWi3epkp1WyktHUlCpajBUzylIzS9UyOCPJMtHOfXsbMVAoEY3JHx4Uh8nrkXI_obPSocATtURsw9wZWkweyo8uNRrlj0xNFqtyJxLOXejaNTwYSij0ysErVkihV3Knx7FO66Wg75SXqA5oWhgqT4toFpkuwmhhcTw2y3xfTyrKoajX7YGWtAHcpyP9AHCPj6jlpqYbfrW2dM_UPGf2FKPpDnSXnO_"
+       alt="Membres et bénévoles APRES à Sébikotane"
+       class="absolute inset-0 w-full h-full object-cover">
+  <div class="absolute inset-0 bg-bleu-profond/85 md:bg-gradient-to-r md:from-bleu-profond/95 md:via-bleu-profond/85 md:to-bleu-profond/45"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 py-14 w-full flex flex-col gap-4">
+    <nav aria-label="Fil d'Ariane">
+      <ol class="flex items-center gap-2 text-blanc/80 font-body text-body-sm">
+        <li><a routerLink="/" class="hover:text-blanc">Accueil</a></li>
+        <li aria-hidden="true"><span class="material-symbols-outlined text-[16px]">chevron_right</span></li>
+        <li aria-current="page" class="text-jaune-apres font-label text-label-sm">Devenir membre & bénévole</li>
+      </ol>
+    </nav>
+    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-blanc max-w-3xl">Rejoignez l'association APRES</h1>
+    <p class="font-title text-title-lg text-blanc/95 max-w-2xl">
+      Chaque engagement compte. Chaque compétence peut faire la différence.
+    </p>
+  </div>
+</section>
+
+<!-- 1. POURQUOI REJOINDRE (6 avantages) -->
+<section class="py-12 bg-blanc border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="font-headline text-headline-lg text-bleu-profond mb-6">Pourquoi rejoindre l'association ?</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div *ngFor="let a of avantages"
+           class="p-5 rounded-md bg-light-surface border border-light-outline-variant flex items-start gap-3">
+        <span class="material-symbols-outlined text-bleu-profond">{{ a.icone }}</span>
+        <div>
+          <h3 class="font-title text-title-md text-bleu-profond">{{ a.titre }}</h3>
+          <p class="font-body text-body-sm text-light-on-surface mt-1">{{ a.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. FORMULAIRE + SUIVI + BÉNÉVOLAT -->
+<section id="adhesion" class="py-14 bg-light-surface">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+    <!-- Formulaire multi-étapes -->
+    <div class="lg:col-span-8 bg-blanc rounded-lg border border-light-outline-variant p-8 shadow-sm">
+
+      <!-- Confirmation adhésion -->
+      <div *ngIf="adhesionOk"
+           class="p-6 rounded-md bg-vert-clair border border-vert-apres flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-[28px] text-vert-fonce">verified</span>
+          <div>
+            <h3 class="font-title text-title-lg text-bleu-profond">Candidature enregistrée</h3>
+            <p class="font-body text-body-sm text-vert-fonce">
+              Votre demande a bien été soumise et sera étudiée par les responsables de l'association.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <span class="font-label text-label-sm text-bleu-profond">Statut actuel :</span>
+          <span class="px-3 py-1 rounded-full bg-jaune-apres text-bleu-profond font-label text-label-sm">En attente</span>
+        </div>
+        <button type="button" (click)="adhesionOk = false"
+                class="self-start mt-2 px-4 py-2 rounded border border-bleu-profond text-bleu-profond font-label text-label-md">
+          Soumettre une nouvelle candidature
+        </button>
+      </div>
+
+      <!-- Formulaire -->
+      <form *ngIf="!adhesionOk" [formGroup]="adhesionForm" (ngSubmit)="onSubmitAdhesion()">
+        <div class="flex flex-col gap-2 mb-6">
+          <h2 class="font-headline text-headline-lg text-bleu-profond">Formulaire d'adhésion</h2>
+          <p class="font-body text-body-md text-light-outline">
+            Un parcours simple en 4 étapes pour mieux vous connaître et orienter votre engagement.
+          </p>
+        </div>
+
+        <!-- Stepper -->
+        <div class="grid grid-cols-4 gap-2 mb-8">
+          <button *ngFor="let e of etapes"
+                  type="button"
+                  (click)="goStep(e.numero)"
+                  class="py-2.5 px-3 rounded font-label text-label-sm text-center"
+                  [class.bg-bleu-profond]="stepCourante === e.numero"
+                  [class.text-blanc]="stepCourante === e.numero"
+                  [class.bg-light-surface]="stepCourante !== e.numero"
+                  [class.border]="stepCourante !== e.numero"
+                  [class.border-light-outline-variant]="stepCourante !== e.numero"
+                  [class.text-vert-fonce]="stepCourante !== e.numero">
+            {{ e.numero }}. {{ e.label }}
+          </button>
+        </div>
+
+        <!-- ÉTAPE 1 -->
+        <div *ngIf="stepCourante === 1" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="m-nom" class="block font-label text-label-md text-bleu-profond mb-1">Nom</label>
+            <input id="m-nom" type="text" formControlName="nom" placeholder="Ex. : Diop"
+                   class="w-full px-3.5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none"
+                   [class.border-light-error]="isFieldInvalid(adhesionForm, 'nom')">
+          </div>
+          <div>
+            <label for="m-prenom" class="block font-label text-label-md text-bleu-profond mb-1">Prénom</label>
+            <input id="m-prenom" type="text" formControlName="prenom" placeholder="Ex. : Awa"
+                   class="w-full px-3.5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none"
+                   [class.border-light-error]="isFieldInvalid(adhesionForm, 'prenom')">
+          </div>
+          <div>
+            <label for="m-tel" class="block font-label text-label-md text-bleu-profond mb-1">Téléphone</label>
+            <input id="m-tel" type="tel" formControlName="telephone" placeholder="+221 77 000 00 00"
+                   class="w-full px-3.5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none"
+                   [class.border-light-error]="isFieldInvalid(adhesionForm, 'telephone')">
+          </div>
+          <div>
+            <label for="m-email" class="block font-label text-label-md text-bleu-profond mb-1">Adresse e-mail</label>
+            <input id="m-email" type="email" formControlName="email" placeholder="awa.diop@exemple.sn"
+                   class="w-full px-3.5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none"
+                   [class.border-light-error]="isFieldInvalid(adhesionForm, 'email')">
+          </div>
+          <div>
+            <label for="m-quartier" class="block font-label text-label-md text-bleu-profond mb-1">Quartier</label>
+            <input id="m-quartier" type="text" formControlName="quartier" placeholder="Ex. : Tadjabone, Darou Salam…"
+                   class="w-full px-3.5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none"
+                   [class.border-light-error]="isFieldInvalid(adhesionForm, 'quartier')">
+          </div>
+          <div>
+            <label for="m-statut" class="block font-label text-label-md text-bleu-profond mb-1">Profession ou statut</label>
+            <input id="m-statut" type="text" formControlName="statut" placeholder="Ex. : Étudiant, Enseignant, Artisan…"
+                   class="w-full px-3.5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-bleu-profond focus:outline-none"
+                   [class.border-light-error]="isFieldInvalid(adhesionForm, 'statut')">
+          </div>
+
+          <div class="md:col-span-2 pt-2">
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" formControlName="mineur"
+                     class="rounded border-light-outline text-bleu-profond">
+              <span class="font-body text-body-sm text-light-on-surface">
+                Candidat(e) mineur(e) (autorisation parentale requise)
+              </span>
+            </label>
+
+            <div *ngIf="mineur" class="mt-3 p-4 rounded bg-light-surface border border-light-outline-variant grid grid-cols-1 md:grid-cols-2 gap-3">
+              <input type="text" formControlName="tuteurNom" placeholder="Nom du parent ou tuteur légal"
+                     aria-label="Nom du parent ou tuteur"
+                     class="px-3 py-2 rounded bg-blanc border border-light-outline-variant text-body-sm focus:outline-none">
+              <input type="tel" formControlName="tuteurTelephone" placeholder="Téléphone du tuteur (+221)"
+                     aria-label="Téléphone du tuteur"
+                     class="px-3 py-2 rounded bg-blanc border border-light-outline-variant text-body-sm focus:outline-none">
+            </div>
+          </div>
+
+          <div class="md:col-span-2 flex justify-end pt-2">
+            <button type="button" (click)="goStep(2)"
+                    class="px-5 py-2.5 rounded bg-bleu-profond text-blanc font-label text-label-md">
+              Étape suivante
+            </button>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 2 -->
+        <div *ngIf="stepCourante === 2" class="grid grid-cols-1 gap-4">
+          <div>
+            <label for="m-skills" class="block font-label text-label-md text-bleu-profond mb-1">
+              Compétences principales
+            </label>
+            <input id="m-skills" type="text" formControlName="competences"
+                   placeholder="Ex. : Gestion de projet, informatique, secourisme, communication…"
+                   class="w-full px-3.5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:outline-none">
+          </div>
+          <div>
+            <label for="m-interest" class="block font-label text-label-md text-bleu-profond mb-1">
+              Domaines d'intérêt
+            </label>
+            <select id="m-interest" formControlName="domaineInteret"
+                    class="w-full px-3.5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:outline-none">
+              <option *ngFor="let d of domainesInteret" [value]="d">{{ d }}</option>
+            </select>
+          </div>
+          <div>
+            <label for="m-exp" class="block font-label text-label-md text-bleu-profond mb-1">
+              Expériences associatives ou citoyennes
+            </label>
+            <textarea id="m-exp" rows="3" formControlName="experiences"
+                      placeholder="Décrivez brièvement vos expériences passées (facultatif)…"
+                      class="w-full px-3.5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:outline-none"></textarea>
+          </div>
+          <div class="flex justify-between pt-2">
+            <button type="button" (click)="goStep(1)"
+                    class="px-4 py-2.5 rounded border border-bleu-profond text-bleu-profond font-label text-label-md">
+              Précédent
+            </button>
+            <button type="button" (click)="goStep(3)"
+                    class="px-5 py-2.5 rounded bg-bleu-profond text-blanc font-label text-label-md">
+              Étape suivante
+            </button>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 3 -->
+        <div *ngIf="stepCourante === 3" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="md:col-span-2">
+            <label for="m-motiv" class="block font-label text-label-md text-bleu-profond mb-1">
+              Votre motivation
+            </label>
+            <textarea id="m-motiv" rows="3" formControlName="motivation"
+                      placeholder="Pourquoi souhaitez-vous rejoindre APRES ?"
+                      class="w-full px-3.5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:outline-none"></textarea>
+          </div>
+          <div>
+            <label for="m-dispo" class="block font-label text-label-md text-bleu-profond mb-1">Disponibilités</label>
+            <select id="m-dispo" formControlName="disponibilites"
+                    class="w-full px-3.5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:outline-none">
+              <option *ngFor="let d of disponibilites" [value]="d">{{ d }}</option>
+            </select>
+          </div>
+          <div>
+            <label for="m-pref" class="block font-label text-label-md text-bleu-profond mb-1">
+              Préférence d'implication
+            </label>
+            <select id="m-pref" formControlName="preference"
+                    class="w-full px-3.5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:outline-none">
+              <option *ngFor="let p of preferences" [value]="p">{{ p }}</option>
+            </select>
+          </div>
+          <div class="md:col-span-2 flex justify-between pt-2">
+            <button type="button" (click)="goStep(2)"
+                    class="px-4 py-2.5 rounded border border-bleu-profond text-bleu-profond font-label text-label-md">
+              Précédent
+            </button>
+            <button type="button" (click)="goStep(4)"
+                    class="px-5 py-2.5 rounded bg-bleu-profond text-blanc font-label text-label-md">
+              Étape suivante
+            </button>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 4 -->
+        <div *ngIf="stepCourante === 4" class="flex flex-col gap-4">
+          <div class="p-4 rounded bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+            <label class="flex items-start gap-2.5 cursor-pointer">
+              <input type="checkbox" formControlName="accepteStatuts"
+                     class="mt-0.5 rounded border-light-outline text-bleu-profond"
+                     [class.border-light-error]="isFieldInvalid(adhesionForm, 'accepteStatuts')">
+              <span class="font-body text-body-sm text-light-on-surface">
+                J'ai lu et j'accepte les Statuts et la Charte éthique de l'association APRES.
+              </span>
+            </label>
+            <label class="flex items-start gap-2.5 cursor-pointer">
+              <input type="checkbox" formControlName="accepteDonnees"
+                     class="mt-0.5 rounded border-light-outline text-bleu-profond"
+                     [class.border-light-error]="isFieldInvalid(adhesionForm, 'accepteDonnees')">
+              <span class="font-body text-body-sm text-light-on-surface">
+                J'accepte que mes données personnelles soient traitées uniquement pour l'étude de ma candidature et la vie associative.
+              </span>
+            </label>
+          </div>
+
+          <div *ngIf="adhesionError" class="p-3 rounded bg-light-error/10 text-light-error font-body text-body-sm">
+            {{ adhesionError }}
+          </div>
+
+          <div class="flex justify-between pt-2">
+            <button type="button" (click)="goStep(3)"
+                    class="px-4 py-2.5 rounded border border-bleu-profond text-bleu-profond font-label text-label-md">
+              Précédent
+            </button>
+            <button type="submit"
+                    [disabled]="submittingAdhesion"
+                    class="px-6 py-3 rounded bg-jaune-apres text-bleu-profond font-label text-label-lg shadow-sm disabled:opacity-60">
+              {{ submittingAdhesion ? 'Envoi…' : 'Valider ma candidature' }}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Colonne droite : Suivi + bénévolat ponctuel -->
+    <div class="lg:col-span-4 flex flex-col gap-6">
+
+      <!-- Suivi statuts -->
+      <div class="bg-blanc p-6 rounded-lg border border-light-outline-variant shadow-sm flex flex-col gap-4">
+        <h3 class="font-title text-title-lg text-bleu-profond">Suivi de votre dossier</h3>
+        <p class="font-body text-body-sm text-light-on-surface">
+          Chaque candidature est examinée par le Bureau Exécutif sous 7 jours ouvrés.
+        </p>
+        <div class="flex flex-col gap-2.5">
+          <div class="flex items-center justify-between p-2.5 rounded bg-light-surface">
+            <span class="font-body text-body-sm text-bleu-profond">Dossier en cours d'étude</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-jaune-apres text-bleu-profond font-label text-label-sm">En attente</span>
+          </div>
+          <div class="flex items-center justify-between p-2.5 rounded bg-light-surface">
+            <span class="font-body text-body-sm text-bleu-profond">Adhésion validée</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-success text-light-on-success font-label text-label-sm">Acceptée</span>
+          </div>
+          <div class="flex items-center justify-between p-2.5 rounded bg-light-surface">
+            <span class="font-body text-body-sm text-bleu-profond">Demande non retenue</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-error text-light-on-error font-label text-label-sm">Refusée</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bénévolat ponctuel -->
+      <div class="bg-bleu-profond text-blanc p-6 rounded-lg shadow-sm flex flex-col gap-4">
+        <h3 class="font-title text-title-lg text-blanc">Proposer un bénévolat ponctuel</h3>
+        <p class="font-body text-body-sm text-blanc/90">
+          Vous souhaitez partager une compétence (formation, logistique, santé, mentorat) sans devenir membre immédiatement ?
+        </p>
+
+        <form [formGroup]="benevolatForm" (ngSubmit)="onSubmitBenevolat()" class="flex flex-col gap-3">
+          <input type="text" formControlName="nomComplet" placeholder="Nom complet"
+                 aria-label="Nom complet bénévole"
+                 class="w-full px-3.5 py-2 rounded bg-blanc text-bleu-profond text-body-sm focus:outline-none"
+                 [class.border-light-error]="isFieldInvalid(benevolatForm, 'nomComplet')">
+          <input type="tel" formControlName="telephone" placeholder="Téléphone (+221)"
+                 aria-label="Téléphone bénévole"
+                 class="w-full px-3.5 py-2 rounded bg-blanc text-bleu-profond text-body-sm focus:outline-none"
+                 [class.border-light-error]="isFieldInvalid(benevolatForm, 'telephone')">
+          <input type="text" formControlName="competence" placeholder="Compétence ou disponibilité"
+                 aria-label="Compétence proposée"
+                 class="w-full px-3.5 py-2 rounded bg-blanc text-bleu-profond text-body-sm focus:outline-none"
+                 [class.border-light-error]="isFieldInvalid(benevolatForm, 'competence')">
+          <button type="submit" [disabled]="submittingBenevolat"
+                  class="w-full py-2.5 rounded bg-jaune-apres text-bleu-profond font-label text-label-md disabled:opacity-60">
+            {{ submittingBenevolat ? 'Envoi…' : 'Proposer mon aide' }}
+          </button>
+        </form>
+
+        <p *ngIf="benevolatOk" class="font-label text-label-sm text-jaune-apres">
+          Merci ! Votre proposition de bénévolat est enregistrée.
+        </p>
+        <p *ngIf="benevolatError" class="font-label text-label-sm text-light-error">
+          {{ benevolatError }}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

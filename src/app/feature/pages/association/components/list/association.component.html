@@ -1,0 +1,219 @@
+<div *ngIf="info; else loadingTpl">
+
+  <!-- 1. HERO -->
+  <section class="relative w-full min-h-[440px] flex items-center overflow-hidden bg-bleu-profond">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTAReHKpnkSFQLl0Kd-DRH4ez6LebcwfRRWcVWi3epkp1WyktHUlCpajBUzylIzS9UyOCPJMtHOfXsbMVAoEY3JHx4Uh8nrkXI_obPSocATtURsw9wZWkweyo8uNRrlj0xNFqtyJxLOXejaNTwYSij0ysErVkihV3Knx7FO66Wg75SXqA5oWhgqT4toFpkuwmhhcTw2y3xfTyrKoajX7YGWtAHcpyP9AHCPj6jlpqYbfrW2dM_UPGf2FKPpDnSXnO_"
+         alt="Membres et bénévoles de l'association APRES à Sébikotane"
+         class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-bleu-profond/85 md:bg-gradient-to-r md:from-bleu-profond/95 md:via-bleu-profond/85 md:to-bleu-profond/50"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-14 w-full">
+      <nav aria-label="Fil d'Ariane" class="mb-6">
+        <ol class="flex items-center gap-2 text-blanc/80 font-body text-body-sm">
+          <li><a routerLink="/" class="hover:text-blanc hover:underline">Accueil</a></li>
+          <li aria-hidden="true"><span class="material-symbols-outlined text-[16px]">chevron_right</span></li>
+          <li aria-current="page" class="text-jaune-apres font-label text-label-sm">L'association APRES</li>
+        </ol>
+      </nav>
+      <div class="max-w-2xl flex flex-col gap-4">
+        <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-blanc">Qui sommes-nous ?</h1>
+        <p class="font-title text-title-lg text-blanc text-pretty">
+          Un engagement collectif pour la revalorisation et l'essor de Sébikotane.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. NOTRE HISTOIRE & TIMELINE -->
+  <section class="py-16 bg-blanc border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-3xl mb-12">
+        <h2 class="font-headline text-headline-lg text-bleu-profond mb-4">Notre histoire</h2>
+        <p class="font-body text-body-lg text-light-on-surface text-pretty">{{ info.histoireTexte }}</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+        <article *ngFor="let t of info.timeline"
+                 class="bg-light-surface rounded-md border p-5 flex flex-col gap-2"
+                 [class.border-bleu-profond]="t.highlight"
+                 [class.border-light-outline-variant]="!t.highlight">
+          <span class="self-start px-3 py-1 rounded-full font-label text-label-md tabular-nums"
+                [class.bg-jaune-apres]="t.highlight"
+                [class.text-bleu-profond]="t.highlight"
+                [class.bg-vert-clair]="!t.highlight"
+                [class.text-vert-fonce]="!t.highlight">
+            {{ t.annee }}
+          </span>
+          <h3 class="font-title text-title-sm text-bleu-profond mt-1">{{ t.titre }}</h3>
+          <p class="font-body text-body-sm text-light-outline">{{ t.description }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. VISION & 4. MISSION -->
+  <section class="py-16 bg-light-surface">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <div class="lg:col-span-5 bg-bleu-profond text-blanc rounded-lg p-8 flex flex-col justify-between gap-6">
+        <div class="flex flex-col gap-4">
+          <span class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-blanc/15 text-jaune-apres font-label text-label-md">
+            Notre vision
+          </span>
+          <h2 class="font-headline text-headline-md text-blanc text-balance">
+            « {{ info.vision }} »
+          </h2>
+        </div>
+        <p class="font-body text-body-sm text-blanc/80">
+          Devise : « {{ info.devise }} »
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 bg-blanc rounded-lg border border-light-outline-variant p-8 flex flex-col justify-between gap-6">
+        <div>
+          <h2 class="font-headline text-headline-lg text-bleu-profond mb-3">Notre mission</h2>
+          <p class="font-body text-body-md text-light-on-surface mb-6">{{ info.missionIntro }}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div *ngFor="let l of info.leviers" class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-light-success mt-0.5">{{ l.icone }}</span>
+              <div>
+                <h3 class="font-title text-title-sm text-bleu-profond">{{ l.titre }}</h3>
+                <p class="font-body text-body-sm text-light-outline">{{ l.description }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. NOS VALEURS -->
+  <section class="py-16 bg-blanc border-y border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="font-headline text-headline-lg text-bleu-profond mb-8">Nos valeurs fondatrices</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article *ngFor="let v of info.valeurs"
+                 class="bg-light-surface rounded-md border border-light-outline-variant p-6 flex flex-col gap-2">
+          <span class="material-symbols-outlined text-[28px] text-bleu-profond">{{ v.icone }}</span>
+          <h3 class="font-title text-title-md text-bleu-profond">{{ v.titre }}</h3>
+          <p class="font-body text-body-md text-light-on-surface">{{ v.description }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. NOTRE ORGANISATION -->
+  <section class="py-16 bg-light-surface">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col gap-12">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="font-headline text-headline-lg text-bleu-profond">Notre organisation</h2>
+          <p class="font-body text-body-md text-light-outline mt-1">
+            Bureau exécutif, commissions spécialisées et gouvernance collégiale.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-vert-clair text-vert-fonce font-label text-label-sm border border-light-outline-variant">
+          Portraits publiés avec autorisation
+        </span>
+      </div>
+
+      <!-- Organigramme -->
+      <div *ngIf="info.organigramme" class="bg-blanc rounded-lg border border-light-outline-variant p-6">
+        <h3 class="font-title text-title-md text-bleu-profond mb-5 text-center">Organigramme fonctionnel</h3>
+        <div class="flex flex-col items-center gap-4">
+          <div class="px-6 py-3 rounded bg-bleu-profond text-blanc font-title text-title-sm">
+            {{ info.organigramme.assemblee }}
+          </div>
+          <div class="w-0.5 h-5 bg-light-outline-variant"></div>
+          <div class="px-6 py-3 rounded bg-jaune-apres text-bleu-profond font-title text-title-sm">
+            {{ info.organigramme.bureau }}
+          </div>
+          <div class="w-0.5 h-5 bg-light-outline-variant"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full">
+            <div *ngFor="let c of info.organigramme.commissions"
+                 class="p-3 rounded bg-vert-clair text-vert-fonce text-center font-label text-label-md">
+              {{ c.nom }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bureau exécutif -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <article *ngFor="let m of info?.bureau"
+                 class="bg-blanc rounded-md border border-light-outline-variant p-5 flex flex-col items-center text-center gap-3">
+          <img [src]="m.photo" [alt]="m.nom"
+               class="w-24 h-24 rounded-full object-cover border border-light-outline-variant">
+          <div>
+            <h3 class="font-title text-title-sm text-bleu-profond">{{ m.nom }}</h3>
+            <p class="font-label text-label-sm text-light-success">{{ m.role }}</p>
+          </div>
+          <p class="font-body text-body-sm text-light-outline">{{ m.description }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. NOS DOCUMENTS INSTITUTIONNELS -->
+  <section class="py-16 bg-blanc border-y border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="font-headline text-headline-lg text-bleu-profond mb-3">Nos documents institutionnels</h2>
+      <p class="font-body text-body-md text-light-outline mb-8">
+        Consultez librement les textes fondateurs et rapports d'activités de l'association.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div *ngFor="let d of info.documents"
+             class="p-5 rounded-md bg-light-surface border border-light-outline-variant flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-bleu-profond text-[28px]">{{ d.icone }}</span>
+            <div>
+              <h3 class="font-title text-title-sm text-bleu-profond">{{ d.titre }}</h3>
+              <p class="font-body text-body-sm text-light-outline">{{ d.description }}</p>
+            </div>
+          </div>
+          <button type="button" (click)="onConsulterDoc(d.titre)"
+                  class="px-3 py-2 rounded bg-jaune-apres text-bleu-profond font-label text-label-md shrink-0">
+            Consulter
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. APPEL À L'ENGAGEMENT -->
+  <section class="py-16 bg-vert-clair">
+    <div class="max-w-4xl mx-auto px-6 text-center flex flex-col items-center gap-6">
+      <h2 class="font-headline text-headline-lg text-bleu-profond">Vous pouvez faire partie de l'aventure.</h2>
+      <p class="font-body text-body-lg text-vert-fonce max-w-xl">
+        Rejoignez les membres et bénévoles d'APRES pour contribuer durablement au développement de Sébikotane.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a routerLink="/devenir-membre"
+           class="px-5 py-3 rounded bg-jaune-apres text-bleu-profond font-label text-label-lg shadow-sm hover:brightness-95">
+          Devenir membre
+        </a>
+        <a routerLink="/devenir-membre"
+           class="px-5 py-3 rounded bg-vert-apres text-light-on-secondary font-label text-label-lg shadow-sm hover:brightness-95">
+          Devenir bénévole
+        </a>
+        <a routerLink="/contact"
+           class="px-5 py-3 rounded bg-blanc border border-bleu-profond text-bleu-profond font-label text-label-lg hover:bg-light-primary-container">
+          Nous contacter
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOAST DOCUMENT -->
+  <div *ngIf="toastVisible"
+       class="fixed bottom-24 right-6 z-50 bg-bleu-profond text-blanc px-5 py-3.5 rounded-md shadow-lg border border-blanc/20 flex items-center gap-3">
+    <span class="material-symbols-outlined text-vert-apres">check_circle</span>
+    <span class="font-label text-label-md">{{ toastMessage }}</span>
+  </div>
+</div>
+
+<ng-template #loadingTpl>
+  <div class="max-w-7xl mx-auto px-6 py-20 text-center text-light-outline">
+    Chargement…
+  </div>
+</ng-template>
